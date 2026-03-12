@@ -286,6 +286,43 @@
     .dot-linkedin{ background: linear-gradient(135deg,#0A66C2,#004182); }
     .dot-mautic{ background: linear-gradient(135deg,#a78bfa,#6d28d9); }
 
+    /* ── Integration cards (visual like screenshot) ── */
+    .integration-grid { display: grid; grid-template-columns: repeat(1,1fr); gap: 0.75rem; }
+    @media(min-width: 640px) { .integration-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(min-width: 1024px) { .integration-grid { grid-template-columns: repeat(3,1fr); } }
+
+    .integration-card {
+      min-height: 3.6rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+      padding: 0.75rem; border-radius: 0.6rem;
+      background: rgba(255,255,255,0.01);
+      border: 1px solid rgba(255,255,255,0.03);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      text-align: center;
+    }
+    .integration-card .integration-dot { margin-right: 0.6rem; }
+    .integration-card .text-sm { margin: 0; }
+    .integration-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(2,6,23,0.6);
+      border-color: rgba(129,140,248,0.12);
+    }
+
+    /* ── Integration pills (compact row) ── */
+    .integration-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.25rem 0.6rem; border-radius: 9999px;
+      background: rgba(15,17,25,0.6); border: 1px solid rgba(255,255,255,0.03);
+      color: #cbd5e1; font-size: 0.875rem; font-weight: 600;
+    }
+    .integration-pill .integration-dot { width: 0.7rem; height: 0.7rem; margin: 0; }
+
+    .integration-pill + .integration-pill { margin-left: 0.25rem; }
+
+    /* small helpers */
+    .integration-section { padding: 0.6rem 0.4rem; border-radius: 0.6rem; border: 1px solid rgba(255,255,255,0.03); background: rgba(255,255,255,0.01); }
+
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
       *, *::before, *::after {
@@ -607,59 +644,35 @@
               </div>
               <div class="flex flex-wrap gap-1.5 mt-2">
                 <div class="w-full text-sm font-semibold text-gray-300 mb-3">Integrações</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
-                    <div class="w-10 h-10 flex items-center justify-center">
-                      <span class="integration-dot integration-dot-default"></span>
-                    </div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">Stripe</div>
-                    </div>
+                <div class="integration-grid">
+                  <div class="integration-card integration-section">
+                    <span class="integration-dot integration-dot-default"></span>
+                    <div class="text-sm font-semibold text-white">Stripe</div>
                   </div>
 
-                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
-                    <div class="w-10 h-10 flex items-center justify-center">
-                      <span class="integration-dot integration-dot-default"></span>
-                    </div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">Firebase</div>
-                    </div>
+                  <div class="integration-card integration-section">
+                    <span class="integration-dot integration-dot-default"></span>
+                    <div class="text-sm font-semibold text-white">Firebase</div>
                   </div>
 
-                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
-                    <div class="w-10 h-10 flex items-center justify-center">
-                      <span class="integration-dot integration-dot-default"></span>
-                    </div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">Metamask</div>
-                    </div>
+                  <div class="integration-card integration-section">
+                    <span class="integration-dot integration-dot-default"></span>
+                    <div class="text-sm font-semibold text-white">Metamask</div>
                   </div>
 
-                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
-                    <div class="w-10 h-10 flex items-center justify-center">
-                      <span class="integration-dot integration-dot-default"></span>
-                    </div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">PostgreSQL</div>
-                    </div>
+                  <div class="integration-card integration-section">
+                    <span class="integration-dot integration-dot-default"></span>
+                    <div class="text-sm font-semibold text-white">PostgreSQL</div>
                   </div>
 
-                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
-                    <div class="w-10 h-10 flex items-center justify-center">
-                      <span class="integration-dot integration-dot-default"></span>
-                    </div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">AWS S3</div>
-                    </div>
+                  <div class="integration-card integration-section">
+                    <span class="integration-dot integration-dot-default"></span>
+                    <div class="text-sm font-semibold text-white">AWS S3</div>
                   </div>
 
-                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
-                    <div class="w-10 h-10 flex items-center justify-center">
-                      <span class="integration-dot integration-dot-default"></span>
-                    </div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">OpenAI</div>
-                    </div>
+                  <div class="integration-card integration-section">
+                    <span class="integration-dot integration-dot-default"></span>
+                    <div class="text-sm font-semibold text-white">OpenAI</div>
                   </div>
                 </div>
                 <div class="flex flex-wrap gap-2">
