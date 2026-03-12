@@ -75,7 +75,7 @@ export default function SiteScripts() {
     const redirectToast = document.getElementById('redirect-toast')
     const toastText = redirectToast?.querySelector('[data-toast-text]')
     const confirmButton = redirectToast?.querySelector<HTMLButtonElement>('[data-toast-confirm]')
-    let toastTimeout: ReturnType<typeof setTimeout> | undefined
+    let toastTimeout: number | undefined
     let pendingLink: HTMLAnchorElement | null = null
 
     const hideToast = () => {
