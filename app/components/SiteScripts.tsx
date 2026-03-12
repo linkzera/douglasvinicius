@@ -58,6 +58,8 @@ export default function SiteScripts() {
       if (bar3) bar3.style.transform = menuOpen ? 'translateY(-8px) rotate(-45deg)' : ''
     }
     menuBtn?.addEventListener('click', handleMenuClick)
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle')
+    mobileMenuToggle?.addEventListener('click', handleMenuClick)
 
     // 6. Mobile nav links close menu
     const mobileNavLinks = document.querySelectorAll('.mobile-nav-link')
@@ -69,6 +71,47 @@ export default function SiteScripts() {
       if (bar3) bar3.style.transform = ''
     }
     mobileNavLinks.forEach((l) => l.addEventListener('click', closeMenu))
+
+    const redirectToast = document.getElementById('redirect-toast')
+    const toastText = redirectToast?.querySelector('[data-toast-text]')
+    const confirmButton = redirectToast?.querySelector<HTMLButtonElement>('[data-toast-confirm]')
+    let toastTimeout: ReturnType<typeof setTimeout> | undefined
+    let pendingLink: HTMLAnchorElement | null = null
+
+    const hideToast = () => {
+      redirectToast?.classList.remove('visible')
+      pendingLink = null
+    }
+
+    const showRedirectToast = (message: string, anchor: HTMLAnchorElement) => {
+      if (!redirectToast || !toastText || !confirmButton) return
+      pendingLink = anchor
+      toastText.textContent = message
+      redirectToast.classList.add('visible')
+      if (toastTimeout) window.clearTimeout(toastTimeout)
+      toastTimeout = window.setTimeout(hideToast, 3000)
+    }
+
+    const handleConfirmClick = () => {
+      if (!pendingLink) return
+      const href = pendingLink.href
+      if (!href) return
+      hideToast()
+      if (pendingLink.target && pendingLink.target !== '_self') {
+        window.open(href, pendingLink.target)
+      } else {
+        window.location.assign(href)
+      }
+    }
+
+    const redirectLinks = document.querySelectorAll<HTMLAnchorElement>('[data-redirect-message]')
+    const handleRedirectClick = (event: MouseEvent) => {
+      const anchor = event.currentTarget as HTMLAnchorElement
+      event.preventDefault()
+      showRedirectToast(anchor.dataset.redirectMessage || 'Você será redirecionado em breve.', anchor)
+    }
+    redirectLinks.forEach((link) => link.addEventListener('click', handleRedirectClick))
+    confirmButton?.addEventListener('click', handleConfirmClick)
 
     // 7. Animated counter
     function animateCounter(el: Element) {
@@ -132,7 +175,11 @@ export default function SiteScripts() {
       window.removeEventListener('scroll', handleScroll)
       scrollBtn?.removeEventListener('click', handleScrollClick)
       menuBtn?.removeEventListener('click', handleMenuClick)
+      mobileMenuToggle?.removeEventListener('click', handleMenuClick)
       mobileNavLinks.forEach((l) => l.removeEventListener('click', closeMenu))
+      redirectLinks.forEach((link) => link.removeEventListener('click', handleRedirectClick))
+      confirmButton?.removeEventListener('click', handleConfirmClick)
+      if (toastTimeout) window.clearTimeout(toastTimeout)
     }
   }, [])
 
