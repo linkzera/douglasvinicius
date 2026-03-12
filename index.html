@@ -157,6 +157,25 @@
       box-shadow: 0 12px 36px rgba(99,102,241,0.18);
     }
 
+    /* Improve project tag pills (bigger touch targets and better contrast) */
+    .project-card span.text-xs {
+      font-size: 0.9375rem; /* ~text-sm */
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.375rem; /* rounded-md-like */
+      background: rgba(31,41,55,0.6); /* darker semi-transparent */
+      color: #9ca3af; /* text-gray-400 */
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .project-card span.text-xs:focus,
+    .project-card span.text-xs:hover {
+      background: rgba(129,140,248,0.12);
+      color: #e6eefc;
+      outline: none;
+      box-shadow: 0 6px 18px rgba(99,102,241,0.06);
+    }
+
     /* ── Section heading number ── */
     .section-num {
       font-family: 'JetBrains Mono', monospace;
@@ -573,15 +592,56 @@
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-aws"></span>AWS</span>
               </div>
               <div class="flex flex-wrap gap-1.5 mt-2">
-                <div class="w-full text-xs text-gray-400 font-medium">Integrações:</div>
-                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">GC</span>
-                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">SL</span>
-                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">RD</span>
-                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">HS</span>
-                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">SF</span>
-                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">D365</span>
-                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">AT</span>
-                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">Z</span>
+                <div class="w-full text-sm font-semibold text-gray-300 mb-3">Integrações</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
+                    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-gradient-to-br from-pink-500 to-yellow-400 text-white font-bold">S</div>
+                    <div>
+                      <div class="text-sm font-semibold text-white">Stripe</div>
+                      <div class="text-xs text-gray-400">Pagamentos e assinaturas — integração via API</div>
+                    </div>
+                  </div>
+
+                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
+                    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-gradient-to-br from-yellow-400 to-red-500 text-white font-bold">F</div>
+                    <div>
+                      <div class="text-sm font-semibold text-white">Firebase</div>
+                      <div class="text-xs text-gray-400">Auth, Firestore e hosting para apps</div>
+                    </div>
+                  </div>
+
+                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
+                    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-gradient-to-br from-violet-500 to-indigo-500 text-white font-bold">MM</div>
+                    <div>
+                      <div class="text-sm font-semibold text-white">Metamask</div>
+                      <div class="text-xs text-gray-400">Conexão Web3 e assinatura de transações</div>
+                    </div>
+                  </div>
+
+                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
+                    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-gradient-to-br from-sky-400 to-blue-600 text-white font-bold">PG</div>
+                    <div>
+                      <div class="text-sm font-semibold text-white">PostgreSQL</div>
+                      <div class="text-xs text-gray-400">Banco relacional para dados críticos</div>
+                    </div>
+                  </div>
+
+                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
+                    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-gradient-to-br from-amber-400 to-orange-600 text-white font-bold">S3</div>
+                    <div>
+                      <div class="text-sm font-semibold text-white">AWS S3</div>
+                      <div class="text-xs text-gray-400">Armazenamento de objetos e assets estáticos</div>
+                    </div>
+                  </div>
+
+                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
+                    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-gradient-to-br from-green-400 to-teal-500 text-white font-bold">AI</div>
+                    <div>
+                      <div class="text-sm font-semibold text-white">OpenAI</div>
+                      <div class="text-xs text-gray-400">Modelos generativos para automação e IA</div>
+                    </div>
+                  </div>
+                </div>
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">PD</span>
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">PL</span>
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">FS</span>
