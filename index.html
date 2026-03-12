@@ -23,8 +23,16 @@
   </script>
   <style>
     html { font-family: 'Inter', sans-serif; }
-    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+
+    /* Fade-in on scroll */
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
     .fade-in.visible { opacity: 1; transform: none; }
+    .fade-in[data-delay="1"] { transition-delay: 0.1s; }
+    .fade-in[data-delay="2"] { transition-delay: 0.2s; }
+    .fade-in[data-delay="3"] { transition-delay: 0.3s; }
+    .fade-in[data-delay="4"] { transition-delay: 0.4s; }
+
+    /* Nav underline hover */
     .nav-link { position: relative; }
     .nav-link::after {
       content: '';
@@ -34,16 +42,112 @@
       background: #818cf8;
       transition: width 0.3s ease;
     }
-    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover::after,
+    .nav-link.active::after { width: 100%; }
+    .nav-link.active { color: #fff; }
+
+    /* Skill badges */
     .skill-badge {
       background: rgba(129,140,248,0.1);
       border: 1px solid rgba(129,140,248,0.25);
-      transition: background 0.2s, border-color 0.2s;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
     }
     .skill-badge:hover {
       background: rgba(129,140,248,0.2);
       border-color: rgba(129,140,248,0.5);
+      transform: translateY(-1px);
     }
+
+    /* Project card hover */
+    .project-card {
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(129,140,248,0.5);
+      box-shadow: 0 8px 32px rgba(99,102,241,0.15);
+    }
+
+    /* Gradient animated text */
+    .gradient-text {
+      background: linear-gradient(135deg, #818cf8, #a78bfa, #818cf8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shine 4s linear infinite;
+    }
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    /* Hero glow */
+    .hero-glow {
+      position: absolute;
+      top: -20%;
+      left: -10%;
+      width: 60%;
+      height: 80%;
+      background: radial-gradient(ellipse at center, rgba(99,102,241,0.15) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-glow-right {
+      position: absolute;
+      top: 10%;
+      right: -5%;
+      width: 40%;
+      height: 60%;
+      background: radial-gradient(ellipse at center, rgba(167,139,250,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Dot grid hero */
+    .dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(129,140,248,0.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Scroll to top */
+    #scroll-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background: rgba(99,102,241,0.9);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      z-index: 40;
+      cursor: pointer;
+      border: none;
+    }
+    #scroll-top.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    #scroll-top:hover { background: rgba(99,102,241,1); }
+
+    /* Mobile menu */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+    }
+    #mobile-menu.open { max-height: 20rem; }
   </style>
 </head>
 <body class="bg-gray-950 text-gray-100 antialiased">
@@ -51,7 +155,7 @@
   <!-- NAVBAR -->
   <nav class="fixed top-0 inset-x-0 z-50 bg-gray-950/80 backdrop-blur border-b border-gray-800">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
-      <span class="font-bold text-accent tracking-tight">DV</span>
+      <span class="font-bold text-accent tracking-tight text-lg">DV</span>
       <ul class="hidden sm:flex gap-6 text-sm font-medium text-gray-400">
         <li><a href="#sobre" class="nav-link hover:text-white transition-colors">Sobre</a></li>
         <li><a href="#experiencia" class="nav-link hover:text-white transition-colors">Experiência</a></li>
@@ -59,31 +163,73 @@
         <li><a href="#projetos" class="nav-link hover:text-white transition-colors">Projetos</a></li>
         <li><a href="#educacao" class="nav-link hover:text-white transition-colors">Educação</a></li>
       </ul>
-      <a href="mailto:douglasviniciusenator@gmail.com"
-         class="text-sm px-3 py-1.5 rounded-lg bg-accent/10 border border-accent/30 text-accent hover:bg-accent/20 transition-colors font-medium">
-        Contato
-      </a>
+      <div class="flex items-center gap-2">
+        <a href="mailto:douglasviniciusenator@gmail.com"
+           class="hidden sm:inline-flex text-sm px-3 py-1.5 rounded-lg bg-accent/10 border border-accent/30 text-accent hover:bg-accent/20 transition-colors font-medium">
+          Contato
+        </a>
+        <!-- Hamburguer -->
+        <button id="menu-btn" class="sm:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5" aria-label="Menu">
+          <span class="block w-5 h-0.5 bg-gray-300 transition-all duration-300" id="bar1"></span>
+          <span class="block w-5 h-0.5 bg-gray-300 transition-all duration-300" id="bar2"></span>
+          <span class="block w-5 h-0.5 bg-gray-300 transition-all duration-300" id="bar3"></span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu dropdown -->
+    <div id="mobile-menu" class="sm:hidden border-t border-gray-800 bg-gray-950/95">
+      <ul class="flex flex-col px-4 py-3 gap-1 text-sm font-medium text-gray-400">
+        <li><a href="#sobre" class="mobile-nav-link block py-2 hover:text-white transition-colors">Sobre</a></li>
+        <li><a href="#experiencia" class="mobile-nav-link block py-2 hover:text-white transition-colors">Experiência</a></li>
+        <li><a href="#skills" class="mobile-nav-link block py-2 hover:text-white transition-colors">Skills</a></li>
+        <li><a href="#projetos" class="mobile-nav-link block py-2 hover:text-white transition-colors">Projetos</a></li>
+        <li><a href="#educacao" class="mobile-nav-link block py-2 hover:text-white transition-colors">Educação</a></li>
+        <li class="pt-1 border-t border-gray-800 mt-1">
+          <a href="mailto:douglasviniciusenator@gmail.com" class="block py-2 text-accent hover:text-indigo-300 transition-colors">Contato</a>
+        </li>
+      </ul>
     </div>
   </nav>
 
   <main class="max-w-5xl mx-auto px-4 sm:px-6">
 
     <!-- HERO -->
-    <section class="min-h-screen flex flex-col justify-center pt-20 pb-16">
-      <div class="fade-in">
-        <p class="text-accent font-semibold text-sm tracking-widest uppercase mb-3">Portfolio</p>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
-          Douglas Vinicius<br />
-          <span class="text-gray-400 font-normal text-2xl sm:text-3xl lg:text-4xl">Desenvolvedor de Software</span>
+    <section class="relative min-h-screen flex flex-col justify-center pt-20 pb-16 overflow-hidden">
+      <div class="dot-grid"></div>
+      <div class="hero-glow"></div>
+      <div class="hero-glow-right"></div>
+      <div class="fade-in relative z-10">
+        <p class="text-accent font-semibold text-sm tracking-widest uppercase mb-4">Portfolio</p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-2">
+          <span class="gradient-text">Douglas Vinicius</span>
         </h1>
+        <p class="text-gray-400 font-medium text-xl sm:text-2xl lg:text-3xl mb-6">
+          Desenvolvedor de Software
+        </p>
         <p class="text-gray-400 text-lg max-w-2xl mb-8 leading-relaxed">
           Backend · Full Stack · Blockchain — construindo sistemas de alto impacto com foco em
           performance, arquitetura limpa e integrações complexas.
         </p>
+
+        <!-- Stat cards -->
+        <div class="flex flex-wrap gap-4 mb-10">
+          <div class="flex flex-col px-5 py-3 rounded-xl border border-gray-800 bg-gray-900/60">
+            <span class="text-2xl font-bold text-white">6+</span>
+            <span class="text-xs text-gray-500 mt-0.5">Anos de experiência</span>
+          </div>
+          <div class="flex flex-col px-5 py-3 rounded-xl border border-gray-800 bg-gray-900/60">
+            <span class="text-2xl font-bold text-emerald-400">+40%</span>
+            <span class="text-xs text-gray-500 mt-0.5">Ganho de performance</span>
+          </div>
+          <div class="flex flex-col px-5 py-3 rounded-xl border border-gray-800 bg-gray-900/60">
+            <span class="text-2xl font-bold text-emerald-400">-53%</span>
+            <span class="text-xs text-gray-500 mt-0.5">Redução de custos</span>
+          </div>
+        </div>
+
         <div class="flex flex-wrap gap-3">
           <a href="mailto:douglasviniciusenator@gmail.com"
              class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-gray-950 font-semibold text-sm hover:bg-indigo-400 transition-colors">
-            <!-- mail icon -->
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
             E-mail
           </a>
@@ -130,11 +276,15 @@
         <div class="space-y-10">
 
           <!-- Maestro ABM -->
-          <div class="relative pl-6 border-l-2 border-accent/40">
+          <div class="relative pl-6 border-l-2 border-accent/40 fade-in" data-delay="1">
             <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-accent border-2 border-gray-950"></div>
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
               <h3 class="text-lg font-semibold">Maestro ABM</h3>
               <span class="text-accent text-sm font-medium">Desenvolvedor Backend</span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse inline-block"></span>
+                Atual
+              </span>
               <span class="ml-auto text-gray-500 text-sm">Jun/2023 – Atual</span>
             </div>
             <ul class="list-disc list-inside text-gray-400 text-sm space-y-1">
@@ -147,7 +297,7 @@
           </div>
 
           <!-- Farmie -->
-          <div class="relative pl-6 border-l-2 border-gray-700">
+          <div class="relative pl-6 border-l-2 border-gray-700 fade-in" data-delay="2">
             <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-700 border-2 border-gray-950"></div>
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
               <h3 class="text-lg font-semibold">Farmie</h3>
@@ -162,7 +312,7 @@
           </div>
 
           <!-- Interchains -->
-          <div class="relative pl-6 border-l-2 border-gray-700">
+          <div class="relative pl-6 border-l-2 border-gray-700 fade-in" data-delay="3">
             <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-700 border-2 border-gray-950"></div>
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
               <h3 class="text-lg font-semibold">Interchains</h3>
@@ -177,7 +327,7 @@
           </div>
 
           <!-- Game Dev -->
-          <div class="relative pl-6 border-l-2 border-gray-700">
+          <div class="relative pl-6 border-l-2 border-gray-700 fade-in" data-delay="4">
             <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-700 border-2 border-gray-950"></div>
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
               <h3 class="text-lg font-semibold">Projeto Confidencial</h3>
@@ -287,7 +437,7 @@
         <div class="grid sm:grid-cols-2 gap-5">
 
           <a href="https://maestroabm.com/" target="_blank" rel="noopener"
-             class="group block rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-accent/50 transition-colors">
+             class="project-card group block rounded-xl border border-gray-800 bg-gray-900/50 p-6">
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-semibold text-white group-hover:text-accent transition-colors">Maestro ABM</h3>
               <svg class="w-4 h-4 text-gray-600 group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -302,7 +452,7 @@
           </a>
 
           <a href="https://www.farmie.io/" target="_blank" rel="noopener"
-             class="group block rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-accent/50 transition-colors">
+             class="project-card group block rounded-xl border border-gray-800 bg-gray-900/50 p-6">
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-semibold text-white group-hover:text-accent transition-colors">Farmie</h3>
               <svg class="w-4 h-4 text-gray-600 group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -317,7 +467,7 @@
           </a>
 
           <a href="https://www.tokenizeme.co/" target="_blank" rel="noopener"
-             class="group block rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-accent/50 transition-colors">
+             class="project-card group block rounded-xl border border-gray-800 bg-gray-900/50 p-6">
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-semibold text-white group-hover:text-accent transition-colors">TokenizeMe</h3>
               <svg class="w-4 h-4 text-gray-600 group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -332,7 +482,7 @@
           </a>
 
           <a href="https://www.vinhosdobrasil.com/" target="_blank" rel="noopener"
-             class="group block rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-accent/50 transition-colors">
+             class="project-card group block rounded-xl border border-gray-800 bg-gray-900/50 p-6">
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-semibold text-white group-hover:text-accent transition-colors">Origem RS</h3>
               <svg class="w-4 h-4 text-gray-600 group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
@@ -376,6 +526,11 @@
     </div>
   </footer>
 
+  <!-- Scroll to top -->
+  <button id="scroll-top" aria-label="Voltar ao topo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
   <script>
     // Fade-in on scroll
     const observer = new IntersectionObserver(
@@ -383,6 +538,52 @@
       { threshold: 0.1 }
     );
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Active nav state
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            navLinks.forEach(l => l.classList.remove('active'));
+            const active = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+            if (active) active.classList.add('active');
+          }
+        });
+      },
+      { rootMargin: '-40% 0px -50% 0px' }
+    );
+    sections.forEach(s => sectionObserver.observe(s));
+
+    // Scroll to top button
+    const scrollBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      scrollBtn.classList.toggle('show', window.scrollY > 400);
+    });
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let menuOpen = false;
+    menuBtn.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+      bar1.style.transform = menuOpen ? 'translateY(8px) rotate(45deg)' : '';
+      bar2.style.opacity = menuOpen ? '0' : '1';
+      bar3.style.transform = menuOpen ? 'translateY(-8px) rotate(-45deg)' : '';
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach(l => {
+      l.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+        bar1.style.transform = bar2.style.opacity = bar3.style.transform = '';
+        bar2.style.opacity = '1';
+      });
+    });
   </script>
 
 </body>
