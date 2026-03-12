@@ -285,6 +285,19 @@
     .dot-tldv{ background: linear-gradient(135deg,#a78bfa,#7c3aed); }
     .dot-linkedin{ background: linear-gradient(135deg,#0A66C2,#004182); }
     .dot-mautic{ background: linear-gradient(135deg,#a78bfa,#6d28d9); }
+    .dot-stripe{ background: #6772e5; }
+    .dot-firebase{ background: #ffca28; }
+    .dot-metamask{ background: #f6851b; }
+    .dot-openai{ background: #10a37f; }
+    .dot-hubspot{ background: #ff7a59; }
+    .dot-dynamics{ background: #0078d4; }
+    .dot-fastify { background: #fbbf24; }
+    .dot-angular { background: #dd0031; }
+    .dot-mysql   { background: #4479a1; }
+    .dot-node    { background: #339933; }
+    .dot-hardhat { background: #f0db4f; }
+    .dot-tailwind{ background: #38bdf8; }
+    .dot-lua     { background: #00007f; }
 
     /* ── Integration cards (visual like screenshot) ── */
     .integration-grid { display: grid; grid-template-columns: repeat(1,1fr); gap: 0.75rem; }
@@ -631,42 +644,40 @@
                 </div>
               </div>
               <ul class="exp-list space-y-1.5 text-sm text-gray-400">
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">API multi-tenant com NestJS (TypeScript)</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">API multi-tenant escalável</span></li>
                 <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-emerald-400"></span><span class="min-w-0">Performance <span class="text-gray-200 whitespace-nowrap">+40%</span> e custos de infra <span class="text-gray-200 whitespace-nowrap">-53%</span> via DevOps</span></li>
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">AWS (S3, EC2, Elastic Beanstalk, SES, SQS, CodePipeline, CodeBuild)</span></li>
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">CRMs: HubSpot, Ploomes, Microsoft Dynamics 365</span></li>
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-violet-400"></span><span class="min-w-0">IA generativa e agentes autônomos para automação de vendas</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-violet-400"></span><span class="min-w-0">IA generativa e agentes autônomos para automação</span></li>
               </ul>
               <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/60">
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-nest"></span>NestJS</span>
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-ts"></span>TypeScript</span>
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-aws"></span>AWS</span>
               </div>
-              <div class="space-y-2 mt-4 text-sm text-gray-400">
-                <div class="text-xs font-semibold uppercase tracking-widest text-gray-300">Integrações principais</div>
-                <ul class="list-disc pl-5 space-y-1">
-                  <li>Stripe</li>
-                  <li>Firebase</li>
-                  <li>Metamask</li>
-                  <li>PostgreSQL</li>
-                  <li>AWS S3</li>
-                  <li>OpenAI</li>
-                </ul>
-                <div class="text-xs font-semibold uppercase tracking-widest text-gray-300">CRMs</div>
-                <ul class="list-disc pl-5 space-y-1">
-                  <li>HubSpot</li>
-                  <li>Ploomes</li>
-                  <li>Microsoft Dynamics 365</li>
-                  <li>Pipedrive</li>
-                  <li>Freshsales</li>
-                  <li>PipeRun</li>
-                  <li>ActiveCampaign</li>
-                  <li>LinkedIn</li>
-                  <li>Omie</li>
-                  <li>Bitrix24</li>
-                  <li>Tldv</li>
-                  <li>Mautic</li>
-                </ul>
+              <div class="space-y-2 mt-4">
+                <div class="text-xs font-semibold uppercase tracking-widest text-gray-300 mb-1.5">Integrações principais</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-stripe"></span>Stripe</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-firebase"></span>Firebase</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-metamask"></span>Metamask</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-pg"></span>PostgreSQL</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-aws"></span>AWS S3</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-openai"></span>OpenAI</span>
+                </div>
+                <div class="text-xs font-semibold uppercase tracking-widest text-gray-300 mt-3 mb-1.5">CRMs</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-hubspot"></span>HubSpot</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-ploomes"></span>Ploomes</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-dynamics"></span>Dynamics 365</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-pipedrive"></span>Pipedrive</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-freshsales"></span>Freshsales</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-piperun"></span>PipeRun</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-activecampaign"></span>ActiveCampaign</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-linkedin"></span>LinkedIn</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-omie"></span>Omie</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-bitrix24"></span>Bitrix24</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-tldv"></span>Tldv</span>
+                  <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-mautic"></span>Mautic</span>
+                </div>
               </div>
             </div>
           </div>
@@ -693,13 +704,18 @@
                 </div>
               </div>
               <ul class="exp-list space-y-1.5 text-sm text-gray-400">
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Dashboard web/mobile com Next.js e Fastify</span></li>
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Stripe, Firebase, TailwindCSS, Web3</span></li>
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-violet-400"></span><span class="min-w-0">Smart contracts com Hardhat e Solidity</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Dashboard web/mobile para agronegócio</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Gateway de pagamento e autenticação integrados</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-violet-400"></span><span class="min-w-0">Smart contracts EVM com testes automatizados</span></li>
               </ul>
               <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/40">
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-next"></span>Next.js</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-fastify"></span>Fastify</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-tailwind"></span>TailwindCSS</span>
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-sol"></span>Solidity</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-hardhat"></span>Hardhat</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-stripe"></span>Stripe</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-firebase"></span>Firebase</span>
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-eth"></span>Web3</span>
               </div>
             </div>
@@ -727,13 +743,19 @@
                 </div>
               </div>
               <ul class="exp-list space-y-1.5 text-sm text-gray-400">
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">React.js, Next.js e Angular no frontend</span></li>
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Express.js/Fastify, PostgreSQL/MySQL, JWT/Firebase</span></li>
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-violet-400"></span><span class="min-w-0">Metamask, Phantom e smart contracts para plataformas DeFi</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Desenvolvimento frontend multi-framework</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">APIs REST com autenticação JWT e múltiplos bancos</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-violet-400"></span><span class="min-w-0">Integração de carteiras e smart contracts para plataformas DeFi</span></li>
               </ul>
               <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/40">
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-react"></span>React</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-next"></span>Next.js</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-angular"></span>Angular</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-fastify"></span>Fastify</span>
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-pg"></span>PostgreSQL</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-mysql"></span>MySQL</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-firebase"></span>Firebase</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-metamask"></span>Metamask</span>
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-eth"></span>DeFi</span>
               </div>
             </div>
@@ -755,9 +777,16 @@
               </div>
               <ul class="exp-list space-y-1.5 text-sm text-gray-400">
                 <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-yellow-400"></span><span class="min-w-0">Servidor de jogos com <span class="text-gray-200 whitespace-nowrap">500+</span> usuários ativos</span></li>
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Engine em Lua, liderança de equipe</span></li>
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">API REST, React.js, React Native, Node.js / MySQL</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Engine de jogo customizada com liderança de equipe</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Web app e aplicativo mobile com API REST integrada</span></li>
               </ul>
+              <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/40">
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-react"></span>React</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-react"></span>React Native</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-node"></span>Node.js</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-mysql"></span>MySQL</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-lua"></span>Lua</span>
+              </div>
             </div>
           </div>
 
