@@ -209,7 +209,16 @@
       justify-content: space-around;
       align-items: center;
     }
-    @media (max-width: 639px) { .mobile-bar { display: flex; } body { padding-bottom: 4rem; } }
+    @media (max-width: 639px) {
+      .mobile-bar { display: flex; }
+      body { padding-bottom: 5.5rem; }
+      #scroll-top {
+        width: 2.25rem;
+        height: 2.25rem;
+        right: 1rem;
+        bottom: calc(4.75rem + env(safe-area-inset-bottom));
+      }
+    }
     .mobile-bar-item {
       display: flex; flex-direction: column; align-items: center; gap: 2px;
       color: #6b7280; font-size: 0.6rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;
@@ -549,11 +558,11 @@
                 </div>
               </div>
               <ul class="space-y-1.5 text-sm text-gray-400">
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span>API multi-tenant com NestJS (TypeScript)</li>
-                <li class="flex gap-2"><span class="text-emerald-400 mt-0.5 shrink-0">▸</span>Performance <span class="text-gray-200 whitespace-nowrap">+40%</span> e custos de infra <span class="text-gray-200 whitespace-nowrap">-53%</span> via DevOps</li>
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span>AWS (S3, EC2, Elastic Beanstalk, SES, SQS, CodePipeline, CodeBuild)</li>
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span>CRMs: Hubspot, Ploomes, Dynamics</li>
-                <li class="flex gap-2"><span class="text-violet-400 mt-0.5 shrink-0">▸</span>IA generativa e agentes autônomos para automação de vendas</li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">API multi-tenant com NestJS (TypeScript)</span></li>
+                <li class="flex gap-2"><span class="text-emerald-400 mt-0.5 shrink-0">▸</span><span class="min-w-0">Performance <span class="text-gray-200 whitespace-nowrap">+40%</span> e custos de infra <span class="text-gray-200 whitespace-nowrap">-53%</span> via DevOps</span></li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">AWS (S3, EC2, Elastic Beanstalk, SES, SQS, CodePipeline, CodeBuild)</span></li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">CRMs: Hubspot, Ploomes, Dynamics</span></li>
+                <li class="flex gap-2"><span class="text-violet-400 mt-0.5 shrink-0">▸</span><span class="min-w-0">IA generativa e agentes autônomos para automação de vendas</span></li>
               </ul>
               <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/60">
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-nest"></span>NestJS</span>
@@ -581,9 +590,9 @@
                 </div>
               </div>
               <ul class="space-y-1.5 text-sm text-gray-400">
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span>Dashboard web/mobile com Next.js e Fastify</li>
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span>Stripe, Firebase, TailwindCSS, Web3</li>
-                <li class="flex gap-2"><span class="text-violet-400 mt-0.5 shrink-0">▸</span>Smart contracts com Hardhat e Solidity</li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">Dashboard web/mobile com Next.js e Fastify</span></li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">Stripe, Firebase, TailwindCSS, Web3</span></li>
+                <li class="flex gap-2"><span class="text-violet-400 mt-0.5 shrink-0">▸</span><span class="min-w-0">Smart contracts com Hardhat e Solidity</span></li>
               </ul>
               <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/40">
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-next"></span>Next.js</span>
@@ -611,9 +620,9 @@
                 </div>
               </div>
               <ul class="space-y-1.5 text-sm text-gray-400">
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span>React.js, Next.js e Angular no frontend</li>
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span>Express.js/Fastify, PostgreSQL/MySQL, JWT/Firebase</li>
-                <li class="flex gap-2"><span class="text-violet-400 mt-0.5 shrink-0">▸</span>Metamask, Phantom e smart contracts para plataformas DeFi</li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">React.js, Next.js e Angular no frontend</span></li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">Express.js/Fastify, PostgreSQL/MySQL, JWT/Firebase</span></li>
+                <li class="flex gap-2"><span class="text-violet-400 mt-0.5 shrink-0">▸</span><span class="min-w-0">Metamask, Phantom e smart contracts para plataformas DeFi</span></li>
               </ul>
               <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/40">
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-react"></span>React</span>
@@ -635,9 +644,9 @@
                 <span class="self-start text-left sm:text-right sm:self-auto text-gray-500 text-xs font-mono sm:whitespace-nowrap">Jun/2019 – Jun/2021</span>
               </div>
               <ul class="space-y-1.5 text-sm text-gray-400">
-                <li class="flex gap-2"><span class="text-yellow-400 mt-0.5 shrink-0">▸</span>Servidor de jogos com <span class="text-gray-200 whitespace-nowrap">500+</span> usuários ativos</li>
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span>Engine em Lua, liderança de equipe</li>
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span>API REST, React.js, React Native, Node.js / MySQL</li>
+                <li class="flex gap-2"><span class="text-yellow-400 mt-0.5 shrink-0">▸</span><span class="min-w-0">Servidor de jogos com <span class="text-gray-200 whitespace-nowrap">500+</span> usuários ativos</span></li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">Engine em Lua, liderança de equipe</span></li>
+                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">API REST, React.js, React Native, Node.js / MySQL</span></li>
               </ul>
             </div>
           </div>
