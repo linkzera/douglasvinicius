@@ -272,6 +272,57 @@
     .dot-mongo{ background: #47a248; }
     .dot-docker{ background: #2496ed; }
 
+    /* ── Integration dots ── */
+    .integration-dot { width: 0.875rem; height: 0.875rem; border-radius: 9999px; display:inline-block; flex-shrink:0; }
+    .integration-dot-default { background: linear-gradient(135deg,#818cf8,#a78bfa); }
+    .dot-pipedrive{ background: linear-gradient(135deg,#00b4ff,#0066ff); }
+    .dot-ploomes{ background: linear-gradient(135deg,#ff6b6b,#ff9f43); }
+    .dot-freshsales{ background: linear-gradient(135deg,#ffb86b,#ff6b6b); }
+    .dot-piperun{ background: linear-gradient(135deg,#7dd3fc,#0284c7); }
+    .dot-activecampaign{ background: linear-gradient(135deg,#3b82f6,#2563eb); }
+    .dot-omie{ background: linear-gradient(135deg,#06b6d4,#0ea5a3); }
+    .dot-bitrix24{ background: linear-gradient(135deg,#f97316,#ea580c); }
+    .dot-tldv{ background: linear-gradient(135deg,#a78bfa,#7c3aed); }
+    .dot-linkedin{ background: linear-gradient(135deg,#0A66C2,#004182); }
+    .dot-mautic{ background: linear-gradient(135deg,#a78bfa,#6d28d9); }
+
+    /* ── Integration cards (visual like screenshot) ── */
+    .integration-grid { display: grid; grid-template-columns: repeat(1,1fr); gap: 0.75rem; }
+    @media(min-width: 640px) { .integration-grid { grid-template-columns: repeat(2,1fr); } }
+    @media(min-width: 1024px) { .integration-grid { grid-template-columns: repeat(3,1fr); } }
+
+    .integration-card {
+      min-height: 3.6rem;
+      display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+      padding: 0.75rem; border-radius: 0.6rem;
+      background: rgba(255,255,255,0.01);
+      border: 1px solid rgba(255,255,255,0.03);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      text-align: center;
+    }
+    .integration-card .integration-dot { margin-right: 0.6rem; }
+    .integration-card .text-sm { margin: 0; }
+    .integration-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(2,6,23,0.6);
+      border-color: rgba(129,140,248,0.12);
+    }
+
+    /* ── Integration pills (compact row) ── */
+    .integration-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.25rem 0.6rem; border-radius: 9999px;
+      background: rgba(15,17,25,0.6); border: 1px solid rgba(255,255,255,0.03);
+      color: #cbd5e1; font-size: 0.875rem; font-weight: 600;
+    }
+    .integration-pill .integration-dot { width: 0.7rem; height: 0.7rem; margin: 0; }
+
+    .integration-pill + .integration-pill { margin-left: 0.25rem; }
+
+    /* small helpers */
+    .integration-section { padding: 0.6rem 0.4rem; border-radius: 0.6rem; border: 1px solid rgba(255,255,255,0.03); background: rgba(255,255,255,0.01); }
+
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto !important; }
       *, *::before, *::after {
@@ -583,7 +634,7 @@
                 <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">API multi-tenant com NestJS (TypeScript)</span></li>
                 <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-emerald-400"></span><span class="min-w-0">Performance <span class="text-gray-200 whitespace-nowrap">+40%</span> e custos de infra <span class="text-gray-200 whitespace-nowrap">-53%</span> via DevOps</span></li>
                 <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">AWS (S3, EC2, Elastic Beanstalk, SES, SQS, CodePipeline, CodeBuild)</span></li>
-                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">CRMs: Hubspot, Ploomes, Dynamics</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">CRMs: HubSpot, Ploomes, Microsoft Dynamics 365</span></li>
                 <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-violet-400"></span><span class="min-w-0">IA generativa e agentes autônomos para automação de vendas</span></li>
               </ul>
               <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/60">
@@ -593,105 +644,39 @@
               </div>
               <div class="flex flex-wrap gap-1.5 mt-2">
                 <div class="w-full text-sm font-semibold text-gray-300 mb-3">Integrações</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-gradient-to-br from-pink-500 to-yellow-400 text-white font-bold">S</div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">Stripe</div>
-                      <div class="text-xs text-gray-400">Pagamentos e assinaturas — integração via API</div>
-                    </div>
-                  </div>
+                <div class="flex flex-wrap gap-3">
+                  <span class="flex items-center gap-2 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400" title="Stripe"><span class="w-2 h-2 rounded-full dot-pipedrive"></span>Stripe</span>
 
-                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-gradient-to-br from-yellow-400 to-red-500 text-white font-bold">F</div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">Firebase</div>
-                      <div class="text-xs text-gray-400">Auth, Firestore e hosting para apps</div>
-                    </div>
-                  </div>
+                  <span class="flex items-center gap-2 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400" title="Firebase"><span class="w-2 h-2 rounded-full dot-ploomes"></span>Firebase</span>
 
-                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-gradient-to-br from-violet-500 to-indigo-500 text-white font-bold">MM</div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">Metamask</div>
-                      <div class="text-xs text-gray-400">Conexão Web3 e assinatura de transações</div>
-                    </div>
-                  </div>
+                  <span class="flex items-center gap-2 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400" title="Metamask"><span class="w-2 h-2 rounded-full dot-freshsales"></span>Metamask</span>
 
-                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-gradient-to-br from-sky-400 to-blue-600 text-white font-bold">PG</div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">PostgreSQL</div>
-                      <div class="text-xs text-gray-400">Banco relacional para dados críticos</div>
-                    </div>
-                  </div>
+                  <span class="flex items-center gap-2 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400" title="PostgreSQL"><span class="w-2 h-2 rounded-full dot-piperun"></span>PostgreSQL</span>
 
-                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-gradient-to-br from-amber-400 to-orange-600 text-white font-bold">S3</div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">AWS S3</div>
-                      <div class="text-xs text-gray-400">Armazenamento de objetos e assets estáticos</div>
-                    </div>
-                  </div>
+                  <span class="flex items-center gap-2 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400" title="AWS S3"><span class="w-2 h-2 rounded-full dot-activecampaign"></span>AWS S3</span>
 
-                  <div class="integration-card bg-gray-900/30 border border-gray-800/40 p-3 rounded-lg flex items-start gap-3 hover:shadow-lg transition-shadow">
-                    <div class="w-10 h-10 flex items-center justify-center rounded-md bg-gradient-to-br from-green-400 to-teal-500 text-white font-bold">AI</div>
-                    <div>
-                      <div class="text-sm font-semibold text-white">OpenAI</div>
-                      <div class="text-xs text-gray-400">Modelos generativos para automação e IA</div>
-                    </div>
-                  </div>
+                  <span class="flex items-center gap-2 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400" title="OpenAI"><span class="w-2 h-2 rounded-full dot-omie"></span>OpenAI</span>
                 </div>
                 <div class="flex flex-wrap gap-2">
-                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Pipedrive">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18" stroke="#9CA3AF" stroke-width="1.2"/><path d="M7 8v8" stroke="#9CA3AF" stroke-width="1.2"/></svg>
-                    Pipedrive
-                  </span>
+                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Pipedrive"><span class="integration-dot dot-pipedrive"></span>Pipedrive</span>
 
-                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Ploomes">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" stroke="#9CA3AF" stroke-width="1.2"/></svg>
-                    Ploomes
-                  </span>
+                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Ploomes"><span class="integration-dot dot-ploomes"></span>Ploomes</span>
 
-                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Freshsales">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3" stroke="#9CA3AF" stroke-width="1.2"/><path d="M5 20c0-4 14-4 14 0" stroke="#9CA3AF" stroke-width="1.2"/></svg>
-                    Freshsales
-                  </span>
+                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Freshsales"><span class="integration-dot dot-freshsales"></span>Freshsales</span>
 
-                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="PipeRun">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4z" stroke="#9CA3AF" stroke-width="1.2"/></svg>
-                    PipeRun
-                  </span>
+                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="PipeRun"><span class="integration-dot dot-piperun"></span>PipeRun</span>
 
-                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="ActiveCampaign">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 12h18" stroke="#9CA3AF" stroke-width="1.2"/><circle cx="8" cy="8" r="2" stroke="#9CA3AF" stroke-width="1.2"/></svg>
-                    ActiveCampaign
-                  </span>
+                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="ActiveCampaign"><span class="integration-dot dot-activecampaign"></span>ActiveCampaign</span>
 
-                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="LinkedIn">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2" stroke="#0A66C2" stroke-width="1.2"/><path d="M7 10v7" stroke="#0A66C2" stroke-width="1.4"/><path d="M10 10v7" stroke="#0A66C2" stroke-width="1.4"/><path d="M7 9a1 1 0 1 1 0-2 1 1 0 0 1 0 2z" stroke="#0A66C2" stroke-width="1.2"/></svg>
-                    LinkedIn
-                  </span>
+                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="LinkedIn"><span class="integration-dot dot-linkedin"></span>LinkedIn</span>
 
-                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Omie">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#9CA3AF" stroke-width="1.2"/></svg>
-                    Omie
-                  </span>
+                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Omie"><span class="integration-dot dot-omie"></span>Omie</span>
 
-                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Bitrix24">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="6" height="6" stroke="#9CA3AF" stroke-width="1.2"/><rect x="15" y="3" width="6" height="6" stroke="#9CA3AF" stroke-width="1.2"/></svg>
-                    Bitrix24
-                  </span>
+                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Bitrix24"><span class="integration-dot dot-bitrix24"></span>Bitrix24</span>
 
-                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Tldv">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="#9CA3AF" stroke-width="1.2"/></svg>
-                    Tldv
-                  </span>
+                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Tldv"><span class="integration-dot dot-tldv"></span>Tldv</span>
 
-                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Mautic">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v18" stroke="#9CA3AF" stroke-width="1.2"/><circle cx="12" cy="8" r="2" stroke="#9CA3AF" stroke-width="1.2"/></svg>
-                    Mautic
-                  </span>
+                  <span class="integration-pill flex items-center gap-2 text-sm px-3 py-1 rounded-md bg-gray-800 text-gray-300" title="Mautic"><span class="integration-dot dot-mautic"></span>Mautic</span>
                 </div>
               </div>
             </div>
