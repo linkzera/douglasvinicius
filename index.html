@@ -536,12 +536,13 @@
           <div aria-hidden="true" class="absolute left-[7px] sm:left-[8px] top-2 bottom-2 w-px bg-gradient-to-b from-accent/50 via-gray-700/60 to-gray-700/20"></div>
 
           <!-- Maestro ABM -->
-          <div class="relative pl-5 sm:pl-7 fade-in" data-delay="1">
+          <div class="relative pl-5 sm:pl-7 fade-in" data-delay="1" data-start="2023-06" data-end="present">
             <div class="absolute left-0 top-1.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-accent border-2 border-gray-950 shadow-lg shadow-indigo-500/40"></div>
             <div class="p-4 sm:p-5 rounded-xl bg-gray-900/40 border border-gray-800/60 hover:border-gray-700/80 transition-colors">
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2 mb-3">
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
+                    <span class="w-6 h-6 rounded-sm bg-accent/10 border border-accent/20 flex items-center justify-center text-accent text-xs font-bold">MA</span>
                     <h3 class="text-base font-semibold text-white">Maestro ABM</h3>
                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
                       <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse inline-block"></span>
@@ -552,48 +553,72 @@
                 </div>
                 <div class="self-start text-left sm:text-right sm:self-auto">
                   <span class="text-gray-500 text-xs font-mono sm:whitespace-nowrap">Jun/2023 – Atual</span>
+                  <span class="consolidated-duration text-gray-300 text-xs font-mono"></span>
                   <div class="flex items-center gap-1 justify-start sm:justify-end mt-1">
                     <svg class="w-3 h-3 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
                     <span class="text-xs text-gray-600">Remoto</span>
                   </div>
                 </div>
               </div>
-              <ul class="space-y-1.5 text-sm text-gray-400">
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">API multi-tenant com NestJS (TypeScript)</span></li>
-                <li class="flex gap-2"><span class="text-emerald-400 mt-0.5 shrink-0">▸</span><span class="min-w-0">Performance <span class="text-gray-200 whitespace-nowrap">+40%</span> e custos de infra <span class="text-gray-200 whitespace-nowrap">-53%</span> via DevOps</span></li>
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">AWS (S3, EC2, Elastic Beanstalk, SES, SQS, CodePipeline, CodeBuild)</span></li>
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">CRMs: Hubspot, Ploomes, Dynamics</span></li>
-                <li class="flex gap-2"><span class="text-violet-400 mt-0.5 shrink-0">▸</span><span class="min-w-0">IA generativa e agentes autônomos para automação de vendas</span></li>
+              <ul class="exp-list space-y-1.5 text-sm text-gray-400">
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">API multi-tenant com NestJS (TypeScript)</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-emerald-400"></span><span class="min-w-0">Performance <span class="text-gray-200 whitespace-nowrap">+40%</span> e custos de infra <span class="text-gray-200 whitespace-nowrap">-53%</span> via DevOps</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">AWS (S3, EC2, Elastic Beanstalk, SES, SQS, CodePipeline, CodeBuild)</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">CRMs: Hubspot, Ploomes, Dynamics</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-violet-400"></span><span class="min-w-0">IA generativa e agentes autônomos para automação de vendas</span></li>
               </ul>
               <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/60">
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-nest"></span>NestJS</span>
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-ts"></span>TypeScript</span>
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-aws"></span>AWS</span>
               </div>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                <div class="w-full text-xs text-gray-400 font-medium">Integrações:</div>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">GC</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">SL</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">RD</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">HS</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">SF</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">D365</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">AT</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">Z</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">PD</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">PL</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">FS</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">PR</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">AC</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">LN</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">OM</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">B</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">TL</span>
+                <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-300">MAU</span>
+              </div>
             </div>
           </div>
 
           <!-- Farmie -->
-          <div class="relative pl-5 sm:pl-7 fade-in" data-delay="2">
+          <div class="relative pl-5 sm:pl-7 fade-in" data-delay="2" data-start="2023-01" data-end="2023-06">
             <div class="absolute left-0 top-1.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-gray-700 border-2 border-gray-950"></div>
             <div class="p-4 sm:p-5 rounded-xl bg-gray-900/30 border border-gray-800/40 hover:border-gray-700/60 transition-colors">
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2 mb-3">
                 <div>
+                  <span class="w-6 h-6 rounded-sm bg-green-700/10 border border-green-700/20 flex items-center justify-center text-green-400 text-xs font-bold">F</span>
                   <h3 class="text-base font-semibold text-white">Farmie</h3>
                   <p class="text-accent text-sm font-medium mt-0.5">Full Stack Blockchain</p>
                 </div>
                 <div class="self-start text-left sm:text-right sm:self-auto">
                   <span class="text-gray-500 text-xs font-mono sm:whitespace-nowrap">Jan/2023 – Jun/2023</span>
+                  <span class="consolidated-duration text-gray-300 text-xs font-mono"></span>
                   <div class="flex items-center gap-1 justify-start sm:justify-end mt-1">
                     <svg class="w-3 h-3 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
                     <span class="text-xs text-gray-600">Remoto</span>
                   </div>
                 </div>
               </div>
-              <ul class="space-y-1.5 text-sm text-gray-400">
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">Dashboard web/mobile com Next.js e Fastify</span></li>
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">Stripe, Firebase, TailwindCSS, Web3</span></li>
-                <li class="flex gap-2"><span class="text-violet-400 mt-0.5 shrink-0">▸</span><span class="min-w-0">Smart contracts com Hardhat e Solidity</span></li>
+              <ul class="exp-list space-y-1.5 text-sm text-gray-400">
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Dashboard web/mobile com Next.js e Fastify</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Stripe, Firebase, TailwindCSS, Web3</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-violet-400"></span><span class="min-w-0">Smart contracts com Hardhat e Solidity</span></li>
               </ul>
               <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/40">
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-next"></span>Next.js</span>
@@ -604,26 +629,28 @@
           </div>
 
           <!-- Interchains -->
-          <div class="relative pl-5 sm:pl-7 fade-in" data-delay="3">
+          <div class="relative pl-5 sm:pl-7 fade-in" data-delay="3" data-start="2021-11" data-end="2023-01">
             <div class="absolute left-0 top-1.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-gray-700 border-2 border-gray-950"></div>
             <div class="p-4 sm:p-5 rounded-xl bg-gray-900/30 border border-gray-800/40 hover:border-gray-700/60 transition-colors">
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2 mb-3">
                 <div>
+                  <span class="w-6 h-6 rounded-sm bg-indigo-700/10 border border-indigo-700/20 flex items-center justify-center text-indigo-400 text-xs font-bold">IC</span>
                   <h3 class="text-base font-semibold text-white">Interchains</h3>
                   <p class="text-accent text-sm font-medium mt-0.5">Full Stack Blockchain</p>
                 </div>
                 <div class="self-start text-left sm:text-right sm:self-auto">
                   <span class="text-gray-500 text-xs font-mono sm:whitespace-nowrap">Nov/2021 – Jan/2023</span>
+                  <span class="consolidated-duration text-gray-300 text-xs font-mono"></span>
                   <div class="flex items-center gap-1 justify-start sm:justify-end mt-1">
                     <svg class="w-3 h-3 text-gray-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
                     <span class="text-xs text-gray-600">Remoto</span>
                   </div>
                 </div>
               </div>
-              <ul class="space-y-1.5 text-sm text-gray-400">
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">React.js, Next.js e Angular no frontend</span></li>
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">Express.js/Fastify, PostgreSQL/MySQL, JWT/Firebase</span></li>
-                <li class="flex gap-2"><span class="text-violet-400 mt-0.5 shrink-0">▸</span><span class="min-w-0">Metamask, Phantom e smart contracts para plataformas DeFi</span></li>
+              <ul class="exp-list space-y-1.5 text-sm text-gray-400">
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">React.js, Next.js e Angular no frontend</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Express.js/Fastify, PostgreSQL/MySQL, JWT/Firebase</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-violet-400"></span><span class="min-w-0">Metamask, Phantom e smart contracts para plataformas DeFi</span></li>
               </ul>
               <div class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/40">
                 <span class="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"><span class="w-2 h-2 rounded-full dot-react"></span>React</span>
@@ -634,20 +661,22 @@
           </div>
 
           <!-- Game Dev -->
-          <div class="relative pl-5 sm:pl-7 fade-in" data-delay="4">
+          <div class="relative pl-5 sm:pl-7 fade-in" data-delay="4" data-start="2019-06" data-end="2021-06">
             <div class="absolute left-0 top-1.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-gray-700 border-2 border-gray-950"></div>
             <div class="p-4 sm:p-5 rounded-xl bg-gray-900/30 border border-gray-800/40 hover:border-gray-700/60 transition-colors">
               <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2 mb-3">
                 <div>
+                  <span class="w-6 h-6 rounded-sm bg-yellow-700/10 border border-yellow-700/20 flex items-center justify-center text-yellow-400 text-xs font-bold">PC</span>
                   <h3 class="text-base font-semibold text-white">Projeto Confidencial</h3>
                   <p class="text-accent text-sm font-medium mt-0.5">Full Stack · Game Dev</p>
                 </div>
                 <span class="self-start text-left sm:text-right sm:self-auto text-gray-500 text-xs font-mono sm:whitespace-nowrap">Jun/2019 – Jun/2021</span>
+                <span class="consolidated-duration text-gray-300 text-xs font-mono"></span>
               </div>
-              <ul class="space-y-1.5 text-sm text-gray-400">
-                <li class="flex gap-2"><span class="text-yellow-400 mt-0.5 shrink-0">▸</span><span class="min-w-0">Servidor de jogos com <span class="text-gray-200 whitespace-nowrap">500+</span> usuários ativos</span></li>
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">Engine em Lua, liderança de equipe</span></li>
-                <li class="flex gap-2"><span class="text-accent mt-0.5 shrink-0">▸</span><span class="min-w-0">API REST, React.js, React Native, Node.js / MySQL</span></li>
+              <ul class="exp-list space-y-1.5 text-sm text-gray-400">
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-yellow-400"></span><span class="min-w-0">Servidor de jogos com <span class="text-gray-200 whitespace-nowrap">500+</span> usuários ativos</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">Engine em Lua, liderança de equipe</span></li>
+                <li class="flex gap-2 items-center"><span class="w-2 h-2 rounded-full shrink-0 bg-accent"></span><span class="min-w-0">API REST, React.js, React Native, Node.js / MySQL</span></li>
               </ul>
             </div>
           </div>
@@ -1015,6 +1044,41 @@
       { threshold: 0.5 }
     );
     document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+    // Helper: compute consolidated durations from data-start/data-end
+    (function computeConsolidatedDurations(){
+      function parseYMD(v){
+        if(!v) return null;
+        if(v.toLowerCase() === 'present' || v.toLowerCase() === 'atual') return new Date();
+        const parts = v.split('-');
+        if(parts.length!==2) return null;
+        const y = parseInt(parts[0],10);
+        const m = parseInt(parts[1],10)-1;
+        return new Date(y,m,1);
+      }
+      function fmt(m){
+        const years = Math.floor(m/12);
+        const months = m%12;
+        let out = '';
+        if(years>0) out += years + 'a';
+        if(months>0) out += (out? ' ':'') + months + 'm';
+        return out || '0m';
+      }
+      function computeFor(el){
+        const wrapper = el.closest('[data-start]');
+        if(!wrapper) return;
+        const s = wrapper.getAttribute('data-start');
+        let e = wrapper.getAttribute('data-end');
+        const start = parseYMD(s);
+        const end = parseYMD(e);
+        if(!start || !end) return;
+        const months = (end.getFullYear()-start.getFullYear())*12 + (end.getMonth()-start.getMonth());
+        el.textContent = fmt(Math.max(0, months));
+      }
+      document.addEventListener('DOMContentLoaded', ()=>{
+        document.querySelectorAll('.consolidated-duration').forEach(el=>computeFor(el));
+      });
+    })();
   </script>
 
 </body>
