@@ -1,11 +1,389 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Douglas Vinicius</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Douglas Vinicius – Desenvolvedor de Software</title>
+  <meta name="description" content="Portfolio de Douglas Vinicius, Desenvolvedor Backend, Full Stack e Blockchain." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            accent: { DEFAULT: '#818cf8', dark: '#6366f1' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { font-family: 'Inter', sans-serif; }
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: none; }
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -2px;
+      width: 0; height: 2px;
+      background: #818cf8;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .skill-badge {
+      background: rgba(129,140,248,0.1);
+      border: 1px solid rgba(129,140,248,0.25);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .skill-badge:hover {
+      background: rgba(129,140,248,0.2);
+      border-color: rgba(129,140,248,0.5);
+    }
+  </style>
 </head>
-<body>
-    <h1>Olá, Mundo!</h1
+<body class="bg-gray-950 text-gray-100 antialiased">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 inset-x-0 z-50 bg-gray-950/80 backdrop-blur border-b border-gray-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <span class="font-bold text-accent tracking-tight">DV</span>
+      <ul class="hidden sm:flex gap-6 text-sm font-medium text-gray-400">
+        <li><a href="#sobre" class="nav-link hover:text-white transition-colors">Sobre</a></li>
+        <li><a href="#experiencia" class="nav-link hover:text-white transition-colors">Experiência</a></li>
+        <li><a href="#skills" class="nav-link hover:text-white transition-colors">Skills</a></li>
+        <li><a href="#projetos" class="nav-link hover:text-white transition-colors">Projetos</a></li>
+        <li><a href="#educacao" class="nav-link hover:text-white transition-colors">Educação</a></li>
+      </ul>
+      <a href="mailto:douglasviniciusenator@gmail.com"
+         class="text-sm px-3 py-1.5 rounded-lg bg-accent/10 border border-accent/30 text-accent hover:bg-accent/20 transition-colors font-medium">
+        Contato
+      </a>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6">
+
+    <!-- HERO -->
+    <section class="min-h-screen flex flex-col justify-center pt-20 pb-16">
+      <div class="fade-in">
+        <p class="text-accent font-semibold text-sm tracking-widest uppercase mb-3">Portfolio</p>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight mb-4">
+          Douglas Vinicius<br />
+          <span class="text-gray-400 font-normal text-2xl sm:text-3xl lg:text-4xl">Desenvolvedor de Software</span>
+        </h1>
+        <p class="text-gray-400 text-lg max-w-2xl mb-8 leading-relaxed">
+          Backend · Full Stack · Blockchain — construindo sistemas de alto impacto com foco em
+          performance, arquitetura limpa e integrações complexas.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="mailto:douglasviniciusenator@gmail.com"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-accent text-gray-950 font-semibold text-sm hover:bg-indigo-400 transition-colors">
+            <!-- mail icon -->
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+            E-mail
+          </a>
+          <a href="https://www.linkedin.com/in/douglas-vinicius-roldao-xavier/" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-700 text-gray-300 font-medium text-sm hover:border-accent hover:text-accent transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/linkzera" target="_blank" rel="noopener"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-700 text-gray-300 font-medium text-sm hover:border-accent hover:text-accent transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+            GitHub
+          </a>
+          <a href="#projetos"
+             class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-700 text-gray-300 font-medium text-sm hover:border-accent hover:text-accent transition-colors">
+            Ver Projetos
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="py-20 border-t border-gray-800">
+      <div class="fade-in">
+        <h2 class="text-2xl font-bold mb-6">Sobre</h2>
+        <p class="text-gray-400 text-lg leading-relaxed max-w-3xl">
+          Desenvolvedor de software com sólida experiência em backend, full stack e blockchain.
+          Histórico consistente de entregas de alto impacto — ganhos de performance superiores a
+          <span class="text-white font-medium">40%</span> e redução de custos em mais de
+          <span class="text-white font-medium">50%</span>. Expertise em arquitetura de software
+          (DDD, TDD, Clean Architecture, Hexagonal, Event-Driven Architecture, microserviços e
+          monólitos modulares). Ampla vivência com integrações complexas — CRMs, IA generativa,
+          gateways de pagamento e muito mais. Participação em projetos globais, open source e
+          equipes ágeis distribuídas.
+        </p>
+      </div>
+    </section>
+
+    <!-- EXPERIÊNCIA -->
+    <section id="experiencia" class="py-20 border-t border-gray-800">
+      <div class="fade-in">
+        <h2 class="text-2xl font-bold mb-10">Experiência</h2>
+        <div class="space-y-10">
+
+          <!-- Maestro ABM -->
+          <div class="relative pl-6 border-l-2 border-accent/40">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-accent border-2 border-gray-950"></div>
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+              <h3 class="text-lg font-semibold">Maestro ABM</h3>
+              <span class="text-accent text-sm font-medium">Desenvolvedor Backend</span>
+              <span class="ml-auto text-gray-500 text-sm">Jun/2023 – Atual</span>
+            </div>
+            <ul class="list-disc list-inside text-gray-400 text-sm space-y-1">
+              <li>API multi-tenant com NestJS (TypeScript)</li>
+              <li>Performance <span class="text-gray-200">+40%</span> e custos de infra <span class="text-gray-200">-53%</span> via otimizações de arquitetura e DevOps</li>
+              <li>Integrações AWS (S3, EC2, Elastic Beanstalk, SES, SQS, CodePipeline, CodeBuild)</li>
+              <li>CRMs: Hubspot, Ploomes, Dynamics</li>
+              <li>Soluções com IA generativa e agentes autônomos para automação de vendas e atendimento</li>
+            </ul>
+          </div>
+
+          <!-- Farmie -->
+          <div class="relative pl-6 border-l-2 border-gray-700">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-700 border-2 border-gray-950"></div>
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+              <h3 class="text-lg font-semibold">Farmie</h3>
+              <span class="text-accent text-sm font-medium">Desenvolvedor Full Stack Blockchain</span>
+              <span class="ml-auto text-gray-500 text-sm">Jan/2023 – Jun/2023</span>
+            </div>
+            <ul class="list-disc list-inside text-gray-400 text-sm space-y-1">
+              <li>Dashboard e funcionalidades web/mobile com Next.js e Fastify</li>
+              <li>Integrações com Stripe, Firebase, TailwindCSS, Styled Components e Web3</li>
+              <li>Smart contracts com Hardhat e Solidity</li>
+            </ul>
+          </div>
+
+          <!-- Interchains -->
+          <div class="relative pl-6 border-l-2 border-gray-700">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-700 border-2 border-gray-950"></div>
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+              <h3 class="text-lg font-semibold">Interchains</h3>
+              <span class="text-accent text-sm font-medium">Desenvolvedor Full Stack Blockchain</span>
+              <span class="ml-auto text-gray-500 text-sm">Nov/2021 – Jan/2023</span>
+            </div>
+            <ul class="list-disc list-inside text-gray-400 text-sm space-y-1">
+              <li>Interfaces web com React.js, Next.js e Angular</li>
+              <li>Backend com Express.js/Fastify, PostgreSQL/MySQL, JWT/Firebase</li>
+              <li>Integração com Metamask, Phantom e smart contracts para plataformas DeFi</li>
+            </ul>
+          </div>
+
+          <!-- Game Dev -->
+          <div class="relative pl-6 border-l-2 border-gray-700">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gray-700 border-2 border-gray-950"></div>
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
+              <h3 class="text-lg font-semibold">Projeto Confidencial</h3>
+              <span class="text-accent text-sm font-medium">Desenvolvedor Full Stack · Game Dev</span>
+              <span class="ml-auto text-gray-500 text-sm">Jun/2019 – Jun/2021</span>
+            </div>
+            <ul class="list-disc list-inside text-gray-400 text-sm space-y-1">
+              <li>Servidor de jogos com mais de <span class="text-gray-200">500 usuários ativos</span></li>
+              <li>Engine do jogo em Lua, liderança de equipe</li>
+              <li>API REST, frontend React.js, mobile React Native, backend Node.js / MySQL</li>
+              <li>Automações com bots no Discord e gestão de comunidade</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="py-20 border-t border-gray-800">
+      <div class="fade-in">
+        <h2 class="text-2xl font-bold mb-10">Habilidades Técnicas</h2>
+        <div class="grid sm:grid-cols-2 gap-8">
+
+          <div>
+            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-3">Linguagens</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">TypeScript</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">JavaScript</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Python</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Golang</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Rust</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Java</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Solidity</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Lua</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-3">Frameworks & Bibliotecas</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">NestJS</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Fastify</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Express.js</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">React.js</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Next.js</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Angular</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">TailwindCSS</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-3">Blockchain</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Solidity</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Hardhat</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Ethers.js</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Web3.js</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Ethereum</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Polygon</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Solana</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">CELO</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-3">DevOps & Cloud</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">AWS EC2</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">AWS S3</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">AWS SES</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">AWS SQS</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">CodePipeline</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Docker</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">GitHub Actions</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-3">Banco de Dados</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">PostgreSQL</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">MySQL</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">MongoDB</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Prisma ORM</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-3">Outros</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Firebase</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Stripe</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">OpenAI API</span>
+              <span class="skill-badge text-sm px-3 py-1 rounded-full text-gray-200">Postman</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS -->
+    <section id="projetos" class="py-20 border-t border-gray-800">
+      <div class="fade-in">
+        <h2 class="text-2xl font-bold mb-10">Projetos</h2>
+        <div class="grid sm:grid-cols-2 gap-5">
+
+          <a href="https://maestroabm.com/" target="_blank" rel="noopener"
+             class="group block rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-accent/50 transition-colors">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-semibold text-white group-hover:text-accent transition-colors">Maestro ABM</h3>
+              <svg class="w-4 h-4 text-gray-600 group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">Plataforma ABM B2B com automação de vendas por IA. API multi-tenant em NestJS, integrações AWS e CRMs.</p>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">NestJS</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">TypeScript</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">AWS</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">IA Generativa</span>
+            </div>
+          </a>
+
+          <a href="https://www.farmie.io/" target="_blank" rel="noopener"
+             class="group block rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-accent/50 transition-colors">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-semibold text-white group-hover:text-accent transition-colors">Farmie</h3>
+              <svg class="w-4 h-4 text-gray-600 group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">Plataforma Web3 para agronegócio. Dashboard full stack com Next.js, Fastify, smart contracts em Solidity e integração Stripe.</p>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">Next.js</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">Solidity</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">Web3</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">Stripe</span>
+            </div>
+          </a>
+
+          <a href="https://www.tokenizeme.co/" target="_blank" rel="noopener"
+             class="group block rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-accent/50 transition-colors">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-semibold text-white group-hover:text-accent transition-colors">TokenizeMe</h3>
+              <svg class="w-4 h-4 text-gray-600 group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">Plataforma de tokenização de ativos reais. Interfaces Web3, integração com Metamask e smart contracts EVM.</p>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">React.js</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">Ethereum</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">Metamask</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">DeFi</span>
+            </div>
+          </a>
+
+          <a href="https://www.vinhosdobrasil.com/" target="_blank" rel="noopener"
+             class="group block rounded-xl border border-gray-800 bg-gray-900/50 p-6 hover:border-accent/50 transition-colors">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-semibold text-white group-hover:text-accent transition-colors">Origem RS</h3>
+              <svg class="w-4 h-4 text-gray-600 group-hover:text-accent transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed">Plataforma de vinhos gaúchos, unindo rastreabilidade blockchain com e-commerce e experiência para o consumidor.</p>
+            <div class="flex flex-wrap gap-1.5 mt-4">
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">Full Stack</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">Blockchain</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">E-commerce</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCAÇÃO -->
+    <section id="educacao" class="py-20 border-t border-gray-800">
+      <div class="fade-in">
+        <h2 class="text-2xl font-bold mb-8">Educação</h2>
+        <div class="rounded-xl border border-gray-800 bg-gray-900/50 p-6 max-w-lg">
+          <h3 class="font-semibold text-white">Universidade Estácio de Sá</h3>
+          <p class="text-accent text-sm mt-1">Tecnólogo em Análise e Desenvolvimento de Sistemas</p>
+          <p class="text-gray-500 text-sm mt-1">Nov/2021 – Abr/2024 · Concluído</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-gray-800 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+      <p>© 2025 Douglas Vinicius · Remoto / Brasil</p>
+      <div class="flex items-center gap-4">
+        <span class="text-gray-600">PT 🇧🇷 · EN B1-B2</span>
+        <a href="mailto:douglasviniciusenator@gmail.com" class="hover:text-accent transition-colors">E-mail</a>
+        <a href="https://www.linkedin.com/in/douglas-vinicius-roldao-xavier/" target="_blank" rel="noopener" class="hover:text-accent transition-colors">LinkedIn</a>
+        <a href="https://github.com/linkzera" target="_blank" rel="noopener" class="hover:text-accent transition-colors">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Fade-in on scroll
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
 </body>
 </html>
