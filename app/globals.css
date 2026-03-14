@@ -261,13 +261,13 @@ main > section:not(:first-of-type) { content-visibility: auto; contain-intrinsic
 .dot-py   { background: #3776ab; }
 .dot-go   { background: #00add8; }
 .dot-rs   { background: #f74c00; }
-.dot-sol  { background: #363636; }
+.dot-sol  { background: #94a3b8; } /* improved contrast for Solidity */
 .dot-nest { background: #e0234e; }
 .dot-react{ background: #61dafb; }
 .dot-next { background: #ffffff; }
 .dot-aws  { background: #ff9900; }
 .dot-eth  { background: #627eea; }
-.dot-pg   { background: #336791; }
+.dot-pg   { background: #06b6d4; } /* brighter cyan for PostgreSQL */
 .dot-mongo{ background: #47a248; }
 .dot-docker{ background: #2496ed; }
 
