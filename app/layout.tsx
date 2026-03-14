@@ -119,8 +119,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-gray-950 text-gray-100 antialiased">
         {children}
-        <Analytics />
-        <SpeedInsights />
+        <AnalyticsLoader />
       </body>
     </html>
   )
