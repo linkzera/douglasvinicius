@@ -1,20 +1,22 @@
 import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import { SpeedInsights } from '@vercel/speed-insights/next'
+import AnalyticsLoader from './components/AnalyticsLoader'
 import './globals.css'
 
 const inter = Inter({
   subsets: ['latin'],
+  weight: ['400', '700'],
   variable: '--font-inter',
   display: 'swap',
+  preload: true,
 })
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
+  weight: ['400'],
   variable: '--font-jb-mono',
   display: 'swap',
-  weight: ['400', '500'],
+  preload: true,
 })
 
 export const metadata: Metadata = {
@@ -109,6 +111,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-br" className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
+        <link rel="preload" as="image" href="/icon-512.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

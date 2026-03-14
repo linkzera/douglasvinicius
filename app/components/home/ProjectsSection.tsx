@@ -28,6 +28,11 @@ export default function ProjectsSection() {
                   <img
                     src={project.logo}
                     alt={project.logoAlt}
+                    width={32}
+                    height={32}
+                    loading="lazy"
+                    decoding="async"
+                    fetchPriority="low"
                     className="w-8 h-8 rounded-full object-cover border border-gray-800/30 shadow-sm shrink-0"
                   />
                   <h3 className="font-semibold text-white group-hover:text-accent transition-colors">

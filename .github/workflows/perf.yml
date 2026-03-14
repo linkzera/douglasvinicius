@@ -1,0 +1,30 @@
+name: Performance CI
+
+on:
+  pull_request:
+  schedule:
+    - cron: '0 3 * * *'
+
+jobs:
+  perf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install deps
+        run: npm ci
+      - name: Build
+        run: npm run build
+      - name: Check TARGET_URL
+        run: |
+          if [ -z "$TARGET_URL" ]; then
+            echo "TARGET_URL is not set. For PRs set TARGET_URL to the preview deployment URL (e.g. Vercel preview). For cron, set PERF_TARGET_URL secret."
+            exit 1
+          fi
+      - name: Run Lighthouse CI
+        run: npx lhci autorun --config=.lhci.yml --collect.url="$TARGET_URL"
+        env:
+          LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN || '' }}

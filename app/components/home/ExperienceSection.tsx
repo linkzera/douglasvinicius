@@ -37,6 +37,11 @@ export default function ExperienceSection() {
                         <img
                           src={experience.logo}
                           alt={experience.logoAlt ?? `${experience.company} logo`}
+                          width={24}
+                          height={24}
+                          loading="lazy"
+                          decoding="async"
+                          fetchPriority="low"
                           className="w-6 h-6 rounded-full object-cover border border-gray-800/40 shadow-sm"
                         />
                       )}

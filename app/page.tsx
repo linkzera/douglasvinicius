@@ -8,6 +8,8 @@ import ProjectsSection from './components/home/ProjectsSection'
 import EducationSection from './components/home/EducationSection'
 import FooterSection from './components/home/FooterSection'
 
+export const revalidate = 3600
+
 export default function Home() {
   return (
     <>
