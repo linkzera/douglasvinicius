@@ -9,7 +9,9 @@
     "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
     "test": "jest",
     "test:coverage": "jest --coverage",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:perf": "lhci autorun --config=.lhci.yml --collect.url=$TARGET_URL",
+    "test:perf:local": "node scripts/run-playwright-perf.js"
   },
   "dependencies": {
     "@vercel/analytics": "latest",
@@ -40,7 +42,9 @@
     "postcss": "^8",
     "tailwindcss": "^3",
     "ts-jest": "^29.4.6",
-    "typescript": "^5"
+    "typescript": "^5",
+    "@lhci/cli": "^0.11.0",
+    "lighthouse": "^10.2.0"
   },
   "type": "module"
 }
