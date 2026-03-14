@@ -238,7 +238,7 @@ export default function Home() {
                       </div>
                       <p className="text-accent text-sm font-medium mt-0.5">Desenvolvedor Backend</p>
                     </div>
-                    <div className="self-start text-left sm:text-right sm:self-auto">
+                    <div className="self-start text-left sm:text-right sm:self-auto w-full sm:w-44">
                       <span className="text-gray-500 text-xs font-mono sm:whitespace-nowrap">Jun/2023 – Atual</span>
                       <span className="consolidated-duration text-gray-300 text-xs font-mono"></span>
                       <div className="flex items-center gap-1 justify-start sm:justify-end mt-1">
@@ -298,7 +298,7 @@ export default function Home() {
                       </div>
                       <p className="text-accent text-sm font-medium mt-0.5">Full Stack Blockchain</p>
                     </div>
-                    <div className="self-start text-left sm:text-right sm:self-auto">
+                    <div className="self-start text-left sm:text-right sm:self-auto w-full sm:w-44">
                       <span className="text-gray-500 text-xs font-mono sm:whitespace-nowrap">Jan/2023 – Jun/2023</span>
                       <span className="consolidated-duration text-gray-300 text-xs font-mono"></span>
                       <div className="flex items-center gap-1 justify-start sm:justify-end mt-1">
@@ -337,9 +337,9 @@ export default function Home() {
                       </div>
                       <p className="text-accent text-sm font-medium mt-0.5">Full Stack Blockchain</p>
                     </div>
-                    <div className="self-start text-left sm:text-right sm:self-auto">
-                      <span className="text-gray-500 text-xs font-mono sm:whitespace-nowrap">Nov/2021 – Jan/2023</span>
-                      <span className="consolidated-duration text-gray-300 text-xs font-mono"></span>
+                    <div className="self-start text-left sm:text-right sm:self-auto w-full sm:w-44">
+                      <span className="text-gray-500 text-xs font-mono whitespace-nowrap">Nov/2021 – Jan/2023</span>
+                      <span className="consolidated-duration text-gray-300 text-xs font-mono whitespace-nowrap inline-block sm:ml-2"></span>
                       <div className="flex items-center gap-1 justify-start sm:justify-end mt-1">
                         <svg className="w-3 h-3 text-gray-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
                         <span className="text-xs text-gray-600">Remoto</span>
@@ -376,8 +376,14 @@ export default function Home() {
                       </div>
                       <p className="text-accent text-sm font-medium mt-0.5">Full Stack · Game Dev</p>
                     </div>
-                    <span className="self-start text-left sm:text-right sm:self-auto text-gray-500 text-xs font-mono sm:whitespace-nowrap">Jun/2019 – Jun/2021</span>
-                    <span className="consolidated-duration text-gray-300 text-xs font-mono"></span>
+                    <div className="self-start text-left sm:text-right sm:self-auto w-full sm:w-44">
+                      <span className="text-gray-500 text-xs font-mono sm:whitespace-nowrap">Jun/2019 – Jun/2021</span>
+                      <span className="consolidated-duration text-gray-300 text-xs font-mono"></span>
+                      <div className="flex items-center gap-1 justify-start sm:justify-end mt-1">
+                        <svg className="w-3 h-3 text-gray-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                        <span className="text-xs text-gray-600">Remoto</span>
+                      </div>
+                    </div>
                   </div>
                   <ul className="exp-list space-y-1.5 text-sm text-gray-400">
                     <li className="flex gap-2 items-center"><span className="w-2 h-2 rounded-full shrink-0 bg-yellow-400"></span><span className="min-w-0">Servidor de jogos com <span className="text-gray-200 whitespace-nowrap">500+</span> usuários ativos</span></li>

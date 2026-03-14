@@ -166,7 +166,12 @@ export default function SiteScripts() {
         (end.getFullYear() - start.getFullYear()) * 12 + (end.getMonth() - start.getMonth())
       el.textContent = fmt(Math.max(0, months))
     }
-    document.querySelectorAll('.consolidated-duration').forEach((el) => computeFor(el))
+    document.querySelectorAll('.consolidated-duration').forEach((el) => {
+      computeFor(el)
+      // Normalize spacing and layout classes so date + duration are visually consistent
+      // Tailwind classes below are present so they get included in the final CSS build
+      el.classList.add('block', 'mt-0.5', 'sm:inline-block', 'sm:ml-2', 'sm:align-middle')
+    })
 
     return () => {
       observer.disconnect()
