@@ -46,7 +46,7 @@ function animate(element: HTMLElement, options: AnimateOptions) {
     return
   }
 
-  const step = Math.max(1, Math.ceil(amount / options.stepCount))
+  const step = Math.max(1, Math.ceil(amount / (options.stepCount ?? 30)))
   let current = 0
 
   const interval = window.setInterval(() => {
