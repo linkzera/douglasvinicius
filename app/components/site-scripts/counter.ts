@@ -1,0 +1,60 @@
+export type AnimatedCounterOptions = {
+  selector?: string
+  threshold?: number
+  suffix?: string
+  stepCount?: number
+  intervalMs?: number
+}
+
+export function registerAnimatedCounters(options: AnimatedCounterOptions = {}) {
+  if (typeof window === 'undefined' || typeof IntersectionObserver === 'undefined') {
+    return () => {}
+  }
+
+  const {
+    selector = '.counter',
+    threshold = 0.5,
+    suffix = '+',
+    stepCount = 30,
+    intervalMs = 40,
+  } = options
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animate(entry.target as HTMLElement, { suffix, stepCount, intervalMs })
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    { threshold }
+  )
+
+  document.querySelectorAll(selector).forEach((element) => observer.observe(element))
+
+  return () => observer.disconnect()
+}
+
+type AnimateOptions = Pick<AnimatedCounterOptions, 'suffix' | 'stepCount' | 'intervalMs'>
+
+function animate(element: HTMLElement, options: AnimateOptions) {
+  const raw = parseInt(element.dataset.target ?? '0', 10)
+  const amount = Number.isNaN(raw) ? 0 : raw
+  if (amount <= 0) {
+    element.textContent = element.dataset.target ?? '0'
+    return
+  }
+
+  const step = Math.max(1, Math.ceil(amount / options.stepCount))
+  let current = 0
+
+  const interval = window.setInterval(() => {
+    current = Math.min(current + step, amount)
+    element.textContent = `${current}${options.suffix ?? ''}`
+
+    if (current >= amount) {
+      window.clearInterval(interval)
+    }
+  }, options.intervalMs)
+}

@@ -7,7 +7,7 @@ import nextPlugin from '@next/eslint-plugin-next';
 
 export default [
   {
-    ignores: ['.next', 'node_modules', 'dist', 'build', 'eslint.config.js'],
+    ignores: ['.next', 'node_modules', 'dist', 'build', 'coverage', 'test-results', 'eslint.config.js'],
   },
   {
     files: ['**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx'],
@@ -38,6 +38,7 @@ export default [
         fetch: 'readonly',
         AbortController: 'readonly',
         IntersectionObserver: 'readonly',
+        IntersectionObserverCallback: 'readonly',
         Element: 'readonly',
         HTMLElement: 'readonly',
         HTMLButtonElement: 'readonly',
@@ -47,6 +48,16 @@ export default [
         EventTarget: 'readonly',
         // React
         React: 'readonly',
+        // Jest
+        describe: 'readonly',
+        it: 'readonly',
+        test: 'readonly',
+        expect: 'readonly',
+        beforeEach: 'readonly',
+        afterEach: 'readonly',
+        beforeAll: 'readonly',
+        afterAll: 'readonly',
+        jest: 'readonly',
       },
     },
     plugins: {
