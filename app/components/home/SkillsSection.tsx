@@ -26,7 +26,7 @@ export default function SkillsSection() {
                     key={skill.label}
                     className="skill-badge flex items-center gap-1.5 text-sm px-3 py-1 rounded-full text-gray-200"
                   >
-                    <span className={`w-2 h-2 rounded-full ${skill.dotClass}`}></span>
+                    <span className={`w-2 h-2 rounded-full ${skill.dotClass} inline-block flex-shrink-0`}></span>
                     {skill.label}
                   </span>
                 ))}
