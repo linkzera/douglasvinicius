@@ -1,0 +1,61 @@
+name: LHCI / Lighthouse CI
+
+on:
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+jobs:
+  lhci:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install Chrome dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget gnupg --no-install-recommends
+          wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
+          echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+          sudo apt-get update
+          sudo apt-get install -y google-chrome-stable
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Start server
+        run: |
+          nohup npm start &
+          npx wait-on http://127.0.0.1:3000/ --timeout 60000
+
+      - name: Run LHCI autorun
+        env:
+          LHCI_UPLOAD_TARGET: temporary-public-storage
+        run: |
+          npx -y @lhci/cli autorun --collect.url=http://127.0.0.1:3000 --collect.numberOfRuns=3 --upload.target=temporary-public-storage | tee lhci-output.txt
+
+      - name: Upload LHCI output
+        uses: actions/upload-artifact@v4
+        with:
+          name: lhci-output
+          path: lhci-output.txt
+
+      - name: Comment LHCI report on PR
+        if: github.event_name == 'pull_request'
+        run: |
+          # try to extract public URL from the autorun output
+          url=$(grep -oE "https?://[^"]+temporary-public-storage[^"]+" lhci-output.txt | head -n1 || true)
+          if [ -n "$url" ]; then
+            gh pr comment ${{ github.event.pull_request.number }} --body "LHCI report: $url"
+          else
+            gh pr comment ${{ github.event.pull_request.number }} --body "LHCI run completed and output uploaded as artifact (see Actions artifacts)."
+          fi
