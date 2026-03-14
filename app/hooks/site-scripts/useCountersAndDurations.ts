@@ -5,17 +5,26 @@ const COUNTER_STEPS = 30
 
 export function useCountersAndDurations() {
   useEffect(() => {
+    const rafMap = new Map<Element, number>()
+
     function animateCounter(el: Element) {
       const target = parseInt((el as HTMLElement).dataset.target || '0', 10)
       let current = 0
-      const step = Math.ceil(target / COUNTER_STEPS) || 1
-      const interval = window.setInterval(() => {
+      const step = Math.max(1, Math.ceil(target / COUNTER_STEPS))
+
+      function tick() {
         current = Math.min(current + step, target)
         el.textContent = `${current}+`
-        if (current >= target) {
-          window.clearInterval(interval)
+        if (current < target) {
+          const id = window.requestAnimationFrame(tick)
+          rafMap.set(el, id)
+        } else {
+          rafMap.delete(el)
         }
-      }, COUNTER_INTERVAL_MS)
+      }
+
+      const id = window.requestAnimationFrame(tick)
+      rafMap.set(el, id)
     }
 
     const counterObserver = new IntersectionObserver(
@@ -70,7 +79,13 @@ export function useCountersAndDurations() {
     })
 
     return () => {
+      // cancel any pending rAFs started for counters
+      rafMap.forEach((id) => {
+        if (typeof id === 'number') window.cancelAnimationFrame(id)
+      })
+      rafMap.clear()
       counterObserver.disconnect()
     }
   }, [])
 }
+

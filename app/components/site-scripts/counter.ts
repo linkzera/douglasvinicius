@@ -19,11 +19,14 @@ export function registerAnimatedCounters(options: AnimatedCounterOptions = {}) {
     intervalMs = 40,
   } = options
 
+  const cancels = new Map<Element, () => void>()
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          animate(entry.target as HTMLElement, { suffix, stepCount, intervalMs })
+          const cancel = animate(entry.target as HTMLElement, { suffix, stepCount, intervalMs })
+          if (cancel) cancels.set(entry.target, cancel)
           observer.unobserve(entry.target)
         }
       })
@@ -33,8 +36,14 @@ export function registerAnimatedCounters(options: AnimatedCounterOptions = {}) {
 
   document.querySelectorAll(selector).forEach((element) => observer.observe(element))
 
-  return () => observer.disconnect()
+  return () => {
+    // cancel any pending animations
+    cancels.forEach((fn) => fn())
+    cancels.clear()
+    observer.disconnect()
+  }
 }
+
 
 type AnimateOptions = Pick<AnimatedCounterOptions, 'suffix' | 'stepCount' | 'intervalMs'>
 
@@ -43,18 +52,30 @@ function animate(element: HTMLElement, options: AnimateOptions) {
   const amount = Number.isNaN(raw) ? 0 : raw
   if (amount <= 0) {
     element.textContent = element.dataset.target ?? '0'
-    return
+    return () => {}
   }
 
   const step = Math.max(1, Math.ceil(amount / (options.stepCount ?? 30)))
   let current = 0
 
-  const interval = window.setInterval(() => {
+  // use requestAnimationFrame to avoid blocking long intervals on the main thread
+  let rafId: number | null = null
+  function tick() {
     current = Math.min(current + step, amount)
     element.textContent = `${current}${options.suffix ?? ''}`
-
-    if (current >= amount) {
-      window.clearInterval(interval)
+    if (current < amount) {
+      rafId = window.requestAnimationFrame(tick)
+    } else if (rafId !== null) {
+      rafId = null
     }
-  }, options.intervalMs)
+  }
+
+  rafId = window.requestAnimationFrame(tick)
+
+  return () => {
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId)
+      rafId = null
+    }
+  }
 }

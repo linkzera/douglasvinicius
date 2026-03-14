@@ -1,4 +1,4 @@
-import SiteScripts from './components/SiteScripts'
+import LazySiteScripts from './components/LazySiteScripts'
 import NavBar from './components/home/NavBar'
 import HeroSection from './components/home/HeroSection'
 import AboutSection from './components/home/AboutSection'
@@ -30,7 +30,7 @@ export default function Home() {
       </main>
 
       <FooterSection />
-      <SiteScripts />
+      <LazySiteScripts />
     </>
   )
 }
