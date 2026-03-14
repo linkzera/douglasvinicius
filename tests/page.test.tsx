@@ -17,6 +17,17 @@ jest.mock('@/app/components/SiteScripts', () => () => {
   return null
 })
 
+// Mock next/dynamic so dynamic(() => import('./SiteScripts')) returns the mocked component synchronously
+jest.mock('next/dynamic', () => (factory) => {
+  try {
+    const mod = jest.requireMock('@/app/components/SiteScripts')
+    return mod && (mod.default || mod)
+  } catch (e) {
+    const res = factory()
+    return res && (res.default || res)
+  }
+})
+
 import Home from '@/app/page'
 
 
