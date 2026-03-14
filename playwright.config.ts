@@ -1,7 +1,7 @@
 import { devices, defineConfig } from '@playwright/test'
 
 export default defineConfig({
-  testDir: './tests/e2e',
+  testDir: process.env.PLAYWRIGHT_TEST_DIR || './tests/e2e',
   timeout: 60_000,
   webServer: {
     command: 'npm run dev',
@@ -10,7 +10,7 @@ export default defineConfig({
     timeout: 120_000,
   },
   use: {
-    baseURL: 'http://127.0.0.1:3000',
+    baseURL: process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:3000',
     actionTimeout: 20_000,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
