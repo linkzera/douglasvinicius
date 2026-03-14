@@ -26,7 +26,7 @@ export const skillGroups: SkillGroup[] = [
       { label: 'Python', dotClass: 'dot-py' },
       { label: 'Golang', dotClass: 'dot-go' },
       { label: 'Rust', dotClass: 'dot-rs' },
-      { label: 'Java', dotClass: 'bg-orange-400' },
+      { label: 'Java', dotClass: 'dot-java' },
       { label: 'Solidity', dotClass: 'dot-sol' },
     ],
   },
@@ -39,11 +39,11 @@ export const skillGroups: SkillGroup[] = [
     ),
     skills: [
       { label: 'NestJS', dotClass: 'dot-nest' },
-      { label: 'Fastify', dotClass: 'bg-yellow-400' },
+      { label: 'Fastify', dotClass: 'dot-fastify' },
       { label: 'React.js', dotClass: 'dot-react' },
       { label: 'Next.js', dotClass: 'dot-next' },
-      { label: 'Angular', dotClass: 'bg-red-500' },
-      { label: 'Tailwind', dotClass: 'bg-sky-400' },
+      { label: 'Angular', dotClass: 'dot-angular' },
+      { label: 'Tailwind', dotClass: 'dot-tailwind' },
     ],
   },
   {
@@ -56,11 +56,11 @@ export const skillGroups: SkillGroup[] = [
     ),
     skills: [
       { label: 'Ethereum', dotClass: 'dot-eth' },
-      { label: 'Polygon', dotClass: 'bg-purple-500' },
-      { label: 'Solana', dotClass: 'bg-pink-400' },
-      { label: 'CELO', dotClass: 'bg-green-500' },
-      { label: 'Hardhat', dotClass: 'bg-amber-400' },
-      { label: 'Ethers.js', dotClass: 'bg-blue-300' },
+      { label: 'Polygon', dotClass: 'dot-purple' },
+      { label: 'Solana', dotClass: 'dot-pink' },
+      { label: 'CELO', dotClass: 'dot-green' },
+      { label: 'Hardhat', dotClass: 'dot-amber' },
+      { label: 'Ethers.js', dotClass: 'dot-blue-light' },
     ],
   },
   {
@@ -76,7 +76,7 @@ export const skillGroups: SkillGroup[] = [
       { label: 'AWS S3', dotClass: 'dot-aws' },
       { label: 'CodePipeline', dotClass: 'dot-aws' },
       { label: 'Docker', dotClass: 'dot-docker' },
-      { label: 'GitHub Actions', dotClass: 'bg-gray-300' },
+      { label: 'GitHub Actions', dotClass: 'dot-gray' },
     ],
   },
   {
@@ -90,9 +90,9 @@ export const skillGroups: SkillGroup[] = [
     ),
     skills: [
       { label: 'PostgreSQL', dotClass: 'dot-pg' },
-      { label: 'MySQL', dotClass: 'bg-blue-400' },
+      { label: 'MySQL', dotClass: 'dot-blue' },
       { label: 'MongoDB', dotClass: 'dot-mongo' },
-      { label: 'Prisma ORM', dotClass: 'bg-indigo-400' },
+      { label: 'Prisma ORM', dotClass: 'dot-indigo' },
     ],
   },
   {
@@ -104,10 +104,10 @@ export const skillGroups: SkillGroup[] = [
       </svg>
     ),
     skills: [
-      { label: 'Firebase', dotClass: 'bg-yellow-400' },
-      { label: 'Stripe', dotClass: 'bg-purple-400' },
-      { label: 'OpenAI API', dotClass: 'bg-green-400' },
-      { label: 'Postman', dotClass: 'bg-orange-400' },
+      { label: 'Firebase', dotClass: 'dot-yellow' },
+      { label: 'Stripe', dotClass: 'dot-purple-light' },
+      { label: 'OpenAI API', dotClass: 'dot-green-light' },
+      { label: 'Postman', dotClass: 'dot-orange' },
     ],
   },
 ]

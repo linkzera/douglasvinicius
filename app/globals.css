@@ -298,6 +298,21 @@ main > section:not(:first-of-type) { content-visibility: auto; contain-intrinsic
 .dot-tailwind{ background: #38bdf8; }
 .dot-lua     { background: #00007f; }
 
+/* Additional contrast dot colors */
+.dot-java    { background: #fb923c; }
+.dot-purple  { background: #8b5cf6; }
+.dot-pink    { background: #f472b6; }
+.dot-green   { background: #22c55e; }
+.dot-amber   { background: #f59e0b; }
+.dot-blue-light { background: #93c5fd; }
+.dot-gray    { background: #d1d5db; }
+.dot-blue    { background: #60a5fa; }
+.dot-indigo  { background: #6366f1; }
+.dot-yellow  { background: #fbbf24; }
+.dot-purple-light { background: #a78bfa; }
+.dot-green-light { background: #34d399; }
+.dot-orange  { background: #fb923c; }
+
 /* ── Integration cards (visual like screenshot) ── */
 .integration-grid { display: grid; grid-template-columns: repeat(1,1fr); gap: 0.75rem; }
 @media(min-width: 640px) { .integration-grid { grid-template-columns: repeat(2,1fr); } }
