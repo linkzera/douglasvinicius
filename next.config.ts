@@ -6,20 +6,20 @@ const nextConfig: NextConfig = {
     return [
       // Long immutable caching for framework runtime and versioned static assets
       {
-        source: '/_next/static/:path*',
+        source: '/_next/static/:staticPath*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
       },
       {
-        source: '/_next/image/:path*',
+        source: '/_next/image/:imagePath*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
       },
       // Common public assets (icons, manifest)
       {
-        source: '/favicon-:path*',
+        source: '/favicon-:faviconPath*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
         ],
@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
       },
       // HTML / SSR responses: short CDN TTL (s-maxage) and allow stale-while-revalidate
       {
-        source: '/:path*',
+        source: '/:anyPath*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=0, s-maxage=3600, stale-while-revalidate=59' },
         ],
