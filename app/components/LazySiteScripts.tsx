@@ -1,8 +1,6 @@
 'use client'
 
-import dynamic from 'next/dynamic'
-
-const SiteScripts = dynamic(() => import('./SiteScripts'), { ssr: false })
+import SiteScripts from './SiteScripts'
 
 export default function LazySiteScripts() {
   return <SiteScripts />

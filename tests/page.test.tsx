@@ -2,8 +2,6 @@
 
 import { render, screen } from '@testing-library/react'
 
-import Home from '@/app/page'
-
 const siteScriptsRendered = jest.fn()
 
 jest.mock('@/app/components/home/NavBar', () => () => <div data-testid="nav-bar">Navbar</div>)
@@ -18,6 +16,9 @@ jest.mock('@/app/components/SiteScripts', () => () => {
   siteScriptsRendered()
   return null
 })
+
+import Home from '@/app/page'
+
 
 describe('Home page layout', () => {
   it('renderiza todas as seções principais e aciona os scripts', () => {
