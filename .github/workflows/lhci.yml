@@ -5,6 +5,10 @@ on:
     branches: [ main ]
   workflow_dispatch: {}
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   lhci:
     runs-on: ubuntu-latest
@@ -15,7 +19,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '24'
 
       - name: Install Chrome dependencies
         run: |
@@ -51,11 +55,13 @@ jobs:
 
       - name: Comment LHCI report on PR
         if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          # try to extract public URL from the autorun output
-          url=$(grep -oE "https?://[^"]+temporary-public-storage[^"]+" lhci-output.txt | head -n1 || true)
+          url=$(grep -oE 'https?://[^ ]+temporary-public-storage[^ ]+' lhci-output.txt | head -n1 || true)
           if [ -n "$url" ]; then
-            gh pr comment ${{ github.event.pull_request.number }} --body "LHCI report: $url"
+            gh pr comment "$PR_NUMBER" --body "LHCI report: $url"
           else
-            gh pr comment ${{ github.event.pull_request.number }} --body "LHCI run completed and output uploaded as artifact (see Actions artifacts)."
+            gh pr comment "$PR_NUMBER" --body "LHCI run completed and output uploaded as artifact (see Actions artifacts)."
           fi

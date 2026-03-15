@@ -48,8 +48,8 @@ async function main() {
   console.log(`Shard ${shardIndex}/${shardCount} will run ${filesForShard.length} file(s)`) 
   filesForShard.forEach(f => console.log(' -', f))
 
-  // Plan command
-  const shardArg = `${shardIndex}/${shardCount}`
+  // Plan command — Playwright uses 1-based shard index
+  const shardArg = `${shardIndex + 1}/${shardCount}`
   const baseCmd = ['npx', 'playwright', 'test', `--shard=${shardArg}`, '--project=chromium']
   const fallbackCmd = ['npx', 'playwright', 'test', '--project=chromium', ...filesForShard]
 
