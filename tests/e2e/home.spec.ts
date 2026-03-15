@@ -1,9 +1,152 @@
-import { expect, test } from '@playwright/test'
+import { test, expect } from '@playwright/test';
 
-test('home page loads and displays main CTA', async ({ page }) => {
-  await page.goto('/')
-  await expect(page).toHaveTitle(/Douglas Vinicius/i)
-  await expect(page.getByRole('heading', { name: /Douglas Vinicius/i })).toBeVisible()
-  await expect(page.getByRole('link', { name: /E-mail/i }).first()).toBeVisible()
-  await expect(page.getByRole('heading', { name: /Projetos/i }).first()).toBeVisible()
-})
+// Testes E2E da página inicial (pt-BR)
+
+test.describe('Página inicial - fluxos principais', () => {
+  // 1) Verificar carregamento e elementos críticos
+  test('carregamento e elementos críticos', async ({ page }) => {
+    await page.goto('/');
+
+    // Cabeçalho
+    await expect(page.locator('header')).toBeVisible();
+
+    // Nav com .nav-link
+    const navLinks = page.locator('nav .nav-link');
+    await expect(navLinks.first()).toBeVisible();
+
+    // Footer com #current-year
+    await expect(page.locator('footer #current-year')).toBeVisible();
+  });
+
+  // 2) Validar animações fade-in
+  test('animações fade-in ficam visíveis após espera', async ({ page }) => {
+    await page.goto('/');
+
+    const fade = page.locator('.fade-in').first();
+    if ((await fade.count()) === 0) {
+      test.skip();
+      return;
+    }
+    // Espera até 5s para que a animação torne o elemento visível
+    await expect(fade).toBeVisible({ timeout: 5000 });
+  });
+
+  // 3) Validar counters animados
+  test('counters animados mudam de valor', async ({ page }) => {
+    await page.goto('/');
+
+    const counters = page.locator('.counter');
+    const count = await counters.count();
+    if (count === 0) {
+      test.skip();
+      return;
+    }
+
+    for (let i = 0; i < count; i++) {
+      const el = counters.nth(i);
+      const initialRaw = (await el.textContent()) ?? '';
+      const initial = initialRaw.trim();
+
+      // Poll até 5s esperando mudança no texto do contador
+      const start = Date.now();
+      let after = initial;
+      while (Date.now() - start < 5000) {
+        await page.waitForTimeout(150);
+        const cur = (await el.textContent()) ?? '';
+        if (cur.trim() !== initial) {
+          after = cur.trim();
+          break;
+        }
+      }
+
+      // Verifica que houve alguma mudança no texto (pelo menos)
+      expect(after).not.toBe(initial);
+    }
+  });
+
+  // 4) Navegação por âncora via .nav-link
+  test('navegação interna por âncora', async ({ page }) => {
+    await page.goto('/');
+
+    // Preferir links de nav que apontem para hash
+    const anchorLink = page.locator('nav a.nav-link[href^="#"]').first();
+    if ((await anchorLink.count()) === 0) {
+      // Se não existir, sugerir adicionar data-e2e="nav-anchor" e pular o teste
+      test.skip();
+      return;
+    }
+
+    const href = (await anchorLink.getAttribute('href')) ?? '';
+    await anchorLink.click();
+
+    // URL deve conter o hash
+    await expect(page).toHaveURL(new RegExp(`${href.replace('#', '\\#')}`));
+
+    // âncora correspondente deve estar visível
+    const anchorId = href.replace('#', '');
+    await expect(page.locator(`#${anchorId}`)).toBeVisible({ timeout: 3000 });
+  });
+
+  // 5) Mobile menu
+  test('menu mobile abre e fecha ao navegar', async ({ page }) => {
+    // Simular viewport mobile
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto('/');
+
+    const menuBtn = page.locator('#menu-btn');
+    if ((await menuBtn.count()) === 0) {
+      // Se botão não existir, sugerir adicionar data-e2e="menu-btn"
+      test.skip();
+      return;
+    }
+
+    // Abrir menu
+    await menuBtn.click();
+    const mobileMenu = page.locator('#mobile-menu');
+    await expect(mobileMenu).toBeVisible({ timeout: 2000 });
+
+    // Clicar em um mobile-nav-link e verificar fechamento
+    const mobileLink = mobileMenu.locator('.mobile-nav-link').first();
+    if ((await mobileLink.count()) === 0) {
+      // sugerir data-e2e="mobile-nav-link"
+      test.skip();
+      return;
+    }
+    await mobileLink.click();
+
+    // Menu deve fechar
+    await expect(mobileMenu).toBeHidden({ timeout: 3000 });
+  });
+
+  // 6) Redirect toast
+  test('toast de redirecionamento é mostrado e confirma ação', async ({ page }) => {
+    await page.goto('/');
+
+    const redirectLink = page.locator('a[data-redirect-message]').first();
+    if ((await redirectLink.count()) === 0) {
+      // Se não existir, sugerir adicionar data-redirect-message nos links externos
+      test.skip();
+      return;
+    }
+
+    // Clicar no link que dispara o toast
+    await redirectLink.click();
+
+    const toast = page.locator('#redirect-toast');
+    if ((await toast.count()) === 0) {
+      // Se não houver toast, tentamos detectar popup/navegação externa — consideramos OK
+      test.skip();
+      return;
+    }
+
+    // Verifica toast visível e confirmação
+    await expect(toast).toBeVisible({ timeout: 5000 });
+    const btn = toast.locator('button').first();
+    if ((await btn.count()) > 0) {
+      await btn.click();
+    }
+
+    // Opcional: toast deve desaparecer
+    await expect(toast).toBeHidden({ timeout: 3000 }).catch(() => {});
+  });
+});

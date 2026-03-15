@@ -62,6 +62,9 @@ export const experiences: Experience[] = [
       { label: 'Metamask', dotClass: 'dot-metamask' },
       { label: 'PostgreSQL', dotClass: 'dot-pg' },
       { label: 'AWS S3', dotClass: 'dot-aws' },
+      { label: 'CodeBuild', dotClass: 'dot-aws' },
+      { label: 'SES', dotClass: 'dot-aws' },
+      { label: 'SQS', dotClass: 'dot-aws' },
       { label: 'OpenAI', dotClass: 'dot-openai' },
     ],
     crms: [
@@ -93,7 +96,7 @@ export const experiences: Experience[] = [
       { text: 'Dashboard web/mobile para agronegócio', color: 'bg-accent' },
       { text: 'Gateway de pagamento e autenticação integrados', color: 'bg-accent' },
       {
-        text: 'Smart contracts EVM com testes automatizados',
+        text: 'Smart contracts em Solidity/Hardhat (Polygon, Solana) com Vitest',
         color: 'bg-violet-400',
       },
     ],
@@ -106,6 +109,8 @@ export const experiences: Experience[] = [
       { label: 'Stripe', dotClass: 'dot-stripe' },
       { label: 'Firebase', dotClass: 'dot-firebase' },
       { label: 'Web3', dotClass: 'dot-eth' },
+      { label: 'Vitest', dotClass: 'dot-green' },
+      { label: 'Styled Components', dotClass: 'dot-pink' },
     ],
   },
   {
@@ -139,6 +144,9 @@ export const experiences: Experience[] = [
       { label: 'Firebase', dotClass: 'dot-firebase' },
       { label: 'Metamask', dotClass: 'dot-metamask' },
       { label: 'DeFi', dotClass: 'dot-eth' },
+      { label: 'Chakra UI', dotClass: 'dot-go' },
+      { label: 'React Query', dotClass: 'dot-orange' },
+      { label: 'Phantom', dotClass: 'dot-purple' },
     ],
   },
   {
@@ -155,12 +163,16 @@ export const experiences: Experience[] = [
         color: 'bg-yellow-400',
       },
       {
-        text: 'Engine de jogo customizada com liderança de equipe',
+        text: 'Engine de jogo customizada, liderando equipe de 4 pessoas',
         color: 'bg-accent',
       },
       {
         text: 'Web app e aplicativo mobile com API REST integrada',
         color: 'bg-accent',
+      },
+      {
+        text: 'Automações via bots no Discord para o servidor do jogo',
+        color: 'bg-indigo-400',
       },
     ],
     tech: [

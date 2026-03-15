@@ -8,22 +8,22 @@ export default function HeroSection() {
       <div className="hero-glow-right"></div>
 
       <div className="relative z-10 grid lg:grid-cols-2 gap-12 items-center">
-        <div className="fade-in">
+        <div className="fade-in md:text-center lg:text-left">
           <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight mb-2">
             <span className="gradient-text">Douglas Vinicius</span>
           </h1>
-          <p className="text-gray-400 font-medium text-xl sm:text-2xl mb-5 flex items-center gap-2 flex-wrap">
+          <p className="text-gray-400 font-medium text-xl sm:text-2xl mb-5 flex items-center gap-2 flex-wrap md:justify-center lg:justify-start">
             <svg className="w-5 h-5 text-accent shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
               <polyline points="16 18 22 12 16 6" />
               <polyline points="8 6 2 12 8 18" />
             </svg>
             Backend · Full Stack · Blockchain
           </p>
-          <p className="text-gray-400 text-base sm:text-lg max-w-xl mb-8 leading-relaxed">
+          <p className="text-gray-400 text-base sm:text-lg max-w-xl mb-8 leading-relaxed md:mx-auto lg:mx-0">
             Construindo APIs, plataformas web e integrações complexas com Node.js, TypeScript, NestJS, React, AWS e foco em performance, arquitetura limpa e escalabilidade.
           </p>
 
-          <div className="grid grid-cols-1 min-[480px]:grid-cols-3 gap-3 mb-8 w-full max-w-sm">
+          <div className="grid grid-cols-1 min-[480px]:grid-cols-3 gap-3 mb-8 w-full max-w-sm md:mx-auto lg:mx-0">
             <div className="stat-card px-3 py-3 text-center">
               <div className="text-2xl font-bold text-white counter" data-target="6">
                 0
@@ -44,7 +44,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 md:justify-center lg:justify-start">
             <a
               href="mailto:douglasviniciusenator@gmail.com"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-accent text-gray-950 font-semibold text-sm hover:bg-indigo-400 transition-all hover:scale-105 shadow-lg shadow-indigo-500/20"
