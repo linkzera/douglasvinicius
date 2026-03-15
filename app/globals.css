@@ -107,6 +107,66 @@ main > section:not(:first-of-type) { content-visibility: auto; contain-intrinsic
   box-shadow: 0 12px 36px rgba(99,102,241,0.18);
 }
 
+/* ── Project preview on hover ── */
+.project-preview {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  z-index: 50;
+  border-radius: 0.625rem;
+  border: 1px solid rgba(129,140,248,0.3);
+  background: #111827;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.6), 0 0 0 1px rgba(129,140,248,0.1);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  pointer-events: none;
+}
+.group:hover .project-preview {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* First row (cards 1-2): preview appears below to avoid overflow clipping */
+.group:nth-child(-n+2) .project-preview {
+  bottom: auto;
+  top: calc(100% + 10px);
+  transform: translateY(-6px) scale(0.97);
+}
+.group:nth-child(-n+2):hover .project-preview {
+  transform: translateY(0) scale(1);
+}
+
+.project-preview-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  background: #1f2937;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.project-preview-chrome span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  flex-shrink: 0;
+}
+.project-preview-chrome span:first-child { background: rgba(239,68,68,0.5); }
+.project-preview-chrome span:nth-child(2) { background: rgba(234,179,8,0.5); }
+.project-preview-chrome span:nth-child(3) { background: rgba(34,197,94,0.5); }
+
+.project-preview-url {
+  font-size: 0.65rem;
+  color: #6b7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-left: 0.35rem;
+}
+
 /* Improve project tag pills (bigger touch targets and better contrast) */
 .project-card span.text-xs {
   font-size: 0.9375rem; /* ~text-sm */
