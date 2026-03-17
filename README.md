@@ -13,20 +13,20 @@ Portfólio pessoal de **Douglas Vinicius**, desenvolvedor Full Stack. O site apr
 | [TypeScript](https://www.typescriptlang.org/) | 5 |
 | [TailwindCSS](https://tailwindcss.com/) | 3 |
 | [Biome](https://biomejs.dev/) | 2 |
-| [pnpm](https://pnpm.io/) | — |
+|
 
 ---
 
 ## Como rodar localmente
 
-**Pré-requisitos:** Node.js 20+ e pnpm instalados.
+**Pré-requisitos:** Node.js 20+.
 
 ```bash
 # Instalar dependências
-pnpm install
+npm install
 
 # Iniciar o servidor de desenvolvimento em http://localhost:3000
-pnpm dev
+npm run dev
 ```
 
 ---
@@ -35,14 +35,14 @@ pnpm dev
 
 | Comando | Descrição |
 |---|---|
-| `pnpm dev` | Inicia o servidor de desenvolvimento |
-| `pnpm build` | Gera o build de produção |
-| `pnpm start` | Inicia o servidor de produção (requer build) |
-| `pnpm lint` | Executa o Biome para verificar e formatar o código |
-| `pnpm test` | Roda os testes unitários com Jest |
-| `pnpm test:coverage` | Roda os testes com relatório de cobertura |
-| `pnpm test:e2e` | Roda os testes E2E com Playwright |
-| `pnpm test:perf:local` | Roda os testes de performance com Lighthouse |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Gera o build de produção |
+| `npm run start` | Inicia o servidor de produção (requer build) |
+| `npm run lint` | Executa o Biome para verificar e formatar o código |
+| `npm run test` | Roda os testes unitários com Jest |
+| `npm run test:coverage` | Roda os testes com relatório de cobertura |
+| `npm run test:e2e` | Roda os testes E2E com Playwright |
+| `npm run test:perf:local` | Roda os testes de performance com Lighthouse |
 
 ---
 
@@ -53,10 +53,10 @@ pnpm dev
 Testes de componentes e páginas usando Jest + React Testing Library. Os specs ficam em `tests/`.
 
 ```bash
-pnpm test
+npm run test
 
 # Com relatório de cobertura
-pnpm test:coverage
+npm run test:coverage
 ```
 
 ### E2E — Playwright
@@ -64,7 +64,7 @@ pnpm test:coverage
 Testes end-to-end contra o servidor de desenvolvimento local. O Playwright inicia o servidor em `127.0.0.1:3000` automaticamente (configurado em `playwright.config.ts`).
 
 ```bash
-pnpm test:e2e
+npm run test:e2e
 ```
 
 ### E2E shardado (paralelismo)
@@ -73,7 +73,7 @@ Para rodar a suíte dividida em 5 shards (útil localmente ou em CI com workers 
 
 ```bash
 # Shard específico (SHARD_INDEX de 0 a 4)
-SHARD_INDEX=0 SHARD_COUNT=5 pnpm test:e2e:sharded
+SHARD_INDEX=0 SHARD_COUNT=5 npm run test:e2e:sharded
 
 # O script scripts/run-e2e-shards.js usa SHARD_INDEX e SHARD_COUNT;
 # os padrões são 0 e 5 caso as variáveis não estejam definidas.
@@ -84,7 +84,7 @@ SHARD_INDEX=0 SHARD_COUNT=5 pnpm test:e2e:sharded
 Roda auditorias de performance localmente via Playwright + Lighthouse:
 
 ```bash
-pnpm test:perf:local
+npm run test:perf:local
 ```
 
 ---
