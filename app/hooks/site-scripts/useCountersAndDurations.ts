@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 
+const COUNTER_INTERVAL_MS = 40
 const COUNTER_STEPS = 30
 
 export function useCountersAndDurations() {

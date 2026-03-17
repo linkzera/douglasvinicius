@@ -83,17 +83,4 @@ export default [
       },
     },
   },
-  {
-    // Node.js scripts, config files and perf tests need Node globals
-    files: ['scripts/**/*.js', 'playwright.config.ts', 'jest.setup.ts', 'tests/perf.spec.ts'],
-    languageOptions: {
-      globals: {
-        process: 'readonly',
-        require: 'readonly',
-        performance: 'readonly',
-        __dirname: 'readonly',
-        __filename: 'readonly',
-      },
-    },
-  },
 ];

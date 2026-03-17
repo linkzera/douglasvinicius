@@ -22,7 +22,7 @@ jest.mock('next/dynamic', () => (factory) => {
   try {
     const mod = jest.requireMock('@/app/components/SiteScripts')
     return mod && (mod.default || mod)
-  } catch {
+  } catch (e) {
     const res = factory()
     return res && (res.default || res)
   }
