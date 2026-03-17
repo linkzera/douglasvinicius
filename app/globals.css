@@ -280,6 +280,7 @@ main > section:not(:first-of-type) { content-visibility: auto; contain-intrinsic
 .glass-toast.visible {
   opacity: 1;
   transform: translate(-50%, 0);
+  pointer-events: auto;
 }
 
 .glass-toast-actions {

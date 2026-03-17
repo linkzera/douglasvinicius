@@ -7,8 +7,8 @@ test.describe('Página inicial - fluxos principais', () => {
   test('carregamento e elementos críticos', async ({ page }) => {
     await page.goto('/');
 
-    // Cabeçalho
-    await expect(page.locator('header')).toBeVisible();
+    // Cabeçalho (nav é o elemento de cabeçalho principal)
+    await expect(page.locator('nav')).toBeVisible();
 
     // Nav com .nav-link
     const navLinks = page.locator('nav .nav-link');
@@ -114,12 +114,14 @@ test.describe('Página inicial - fluxos principais', () => {
     }
     await mobileLink.click();
 
-    // Menu deve fechar
-    await expect(mobileMenu).toBeHidden({ timeout: 3000 });
+    // Menu deve fechar (open class removida — CSS usa max-height:0, não display:none)
+    await expect(mobileMenu).not.toHaveClass(/\bopen\b/, { timeout: 3000 });
   });
 
   // 6) Redirect toast
   test('toast de redirecionamento é mostrado e confirma ação', async ({ page }) => {
+    // Links com data-redirect-message ficam na mobile-bar (display:none em desktop)
+    await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
 
     const redirectLink = page.locator('a[data-redirect-message]').first();
