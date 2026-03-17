@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PerformanceEntry } from 'perf_hooks';
+import type { PerformanceEntry } from 'node:perf_hooks';
 
 test('collect basic web vitals', async ({ page }) => {
   const url = process.env.TARGET_URL || 'http://localhost:3000';

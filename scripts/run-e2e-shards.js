@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import fs from 'fs'
-import path from 'path'
-import { spawnSync } from 'child_process'
+import fs from 'node:fs'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
 
 function findSpecFiles(dir) {
   const results = []
@@ -26,11 +26,11 @@ async function main() {
   const shardIndex = parseInt(process.env.SHARD_INDEX || process.argv[2] || '0', 10)
   const dryRun = !!process.env.DRY_RUN
 
-  if (isNaN(shardCount) || shardCount <= 0) {
+  if (Number.isNaN(shardCount) || shardCount <= 0) {
     console.error('Invalid SHARD_COUNT:', process.env.SHARD_COUNT)
     process.exit(2)
   }
-  if (isNaN(shardIndex) || shardIndex < 0 || shardIndex >= shardCount) {
+  if (Number.isNaN(shardIndex) || shardIndex < 0 || shardIndex >= shardCount) {
     console.error('Invalid SHARD_INDEX:', process.env.SHARD_INDEX)
     process.exit(2)
   }
