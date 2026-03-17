@@ -3,7 +3,7 @@ import { contactLinks } from '../../../data/home/contacts'
 
 export default function NavBar() {
   return (
-    <nav className="fixed top-0 inset-x-0 z-50 bg-gray-950/80 backdrop-blur border-b border-gray-800/80">
+    <nav className="fixed top-0 inset-x-0 z-50 bg-gray-950/95 border-b border-gray-800/80">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
         <a href="#" className="flex items-center gap-2 group">
           <span className="w-7 h-7 rounded-lg bg-accent/20 border border-accent/30 flex items-center justify-center text-accent text-xs font-bold group-hover:bg-accent/30 transition-colors">

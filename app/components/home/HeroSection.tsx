@@ -8,7 +8,7 @@ export default function HeroSection() {
       <div className="hero-glow-right"></div>
 
       <div className="relative z-10 grid lg:grid-cols-2 gap-12 items-center">
-        <div className="fade-in md:text-center lg:text-left">
+        <div className="md:text-center lg:text-left">
           <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight mb-2">
             <span className="gradient-text">Douglas Vinicius</span>
           </h1>
@@ -82,7 +82,7 @@ export default function HeroSection() {
           </div>
         </div>
 
-        <div className="hidden lg:block fade-in" data-delay={2}>
+        <div className="hidden lg:block">
           <div className="terminal-card p-5">
             <div className="flex items-center gap-1.5 mb-4">
               <span className="w-3 h-3 rounded-full bg-red-500/70"></span>

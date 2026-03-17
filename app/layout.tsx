@@ -111,7 +111,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-br" className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}>
       <head>
-        <link rel="preload" as="image" href="/icon-512.png" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
