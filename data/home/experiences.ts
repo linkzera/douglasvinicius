@@ -1,14 +1,14 @@
-export type ExperiencePoint = {
+type ExperiencePoint = {
   text: string
   color: string
 }
 
-export type TechTag = {
+type TechTag = {
   label: string
   dotClass: string
 }
 
-export type IntegrationTag = {
+type IntegrationTag = {
   label: string
   dotClass: string
 }
