@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-const { chromium } = require('playwright');
+import { chromium } from '@playwright/test';
 const url = process.env.TARGET_URL || 'http://localhost:3000';
 
 (async () => {
