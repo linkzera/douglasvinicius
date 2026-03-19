@@ -87,8 +87,12 @@ describe('SiteScripts', () => {
 
     const toast = document.getElementById('redirect-toast')
     const redirectLink = document.getElementById('redirect-link')
+    expect(redirectLink).not.toBeNull()
+    if (!redirectLink) {
+      return
+    }
 
-    await user.click(redirectLink!)
+    await user.click(redirectLink)
     expect(toast).toHaveClass('visible')
     expect(toast?.querySelector('[data-toast-text]')).toHaveTextContent('Mensagem de teste')
   })
