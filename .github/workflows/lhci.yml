@@ -14,10 +14,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
 
@@ -48,7 +48,7 @@ jobs:
           npx -y @lhci/cli autorun --collect.url=http://127.0.0.1:3000 --collect.numberOfRuns=3 --upload.target=temporary-public-storage | tee lhci-output.txt
 
       - name: Upload LHCI output
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: lhci-output
           path: lhci-output.txt
