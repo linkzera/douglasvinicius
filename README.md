@@ -1,4 +1,4 @@
-# douglasvinicius.com.br
+# douglasvinicius.com
 
 Portfólio pessoal de **Douglas Vinicius**, desenvolvedor Full Stack. O site apresenta projetos, experiências, habilidades e formas de contato, construído com foco em performance, acessibilidade e boas práticas modernas de desenvolvimento web.
 
@@ -37,7 +37,7 @@ npm run dev
 |---|---|
 | `npm run dev` | Inicia o servidor de desenvolvimento |
 | `npm run build` | Gera o build de produção |
-| `npm run start` | Inicia o servidor de produção (requer build) |
+| `npm run start` | Serve o export estático (`out/`) em http://localhost:3000 (requer `npm run build`) |
 | `npm run lint` | Executa o Biome para verificar e formatar o código |
 | `npm run test` | Roda os testes unitários com Jest |
 | `npm run test:coverage` | Roda os testes com relatório de cobertura |
@@ -98,26 +98,35 @@ Os workflows do GitHub Actions ficam em `.github/workflows/`:
 | `e2e-parallel` | Push e PR para `main` | Executa os testes Playwright em 5 shards paralelos via matrix strategy |
 | `lhci` | PR para `main` | Roda Lighthouse CI com 3 coletas e comenta o link do relatório diretamente no PR |
 | `perf` | PR para `main` + cron diário (03:00 UTC) | Audita performance via Lighthouse CI usando `TARGET_URL` |
+| `deploy-pages` | Push para `main` + manual | Lint + testes + build estático e publicação no GitHub Pages (douglasvinicius.com) |
 
 ---
 
-## Performance e Cache-Control
+## Deploy — GitHub Pages
 
-O projeto configura headers de cache explícitos para assets estáticos e respostas HTML.
+O site é publicado como **export estático** (`output: 'export'` no `next.config.ts`) via GitHub Actions.
 
-| Recurso | Header | Estratégia |
+**Pipeline (`deploy-pages`):** push para `main` → lint → testes unitários → `npm run build` (gera `out/`) → arquivo `CNAME` com `douglasvinicius.com` → publicação no GitHub Pages.
+
+**Configuração do repositório (Settings → Pages):**
+- Source: **GitHub Actions**
+- Custom domain: `douglasvinicius.com`
+- Enforce HTTPS: habilitar após o certificado ser emitido (DNS precisa estar apontando primeiro)
+
+**DNS (registro/gerenciamento na Hostinger):**
+
+| Tipo | Nome | Valor |
 |---|---|---|
-| `/_next/static/*` | `public, max-age=31536000, immutable` | Cache de longo prazo; arquivos são versionados pelo Next.js no build |
-| Páginas HTML (SSR/SSG) | `public, max-age=0, s-maxage=3600, stale-while-revalidate=59` | CDN serve conteúdo cacheado por até 1h; browser sempre revalida |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `linkzera.github.io` |
 
-**Verificar após deploy** (substitua `<URL>` pela URL de produção):
+**Sem domínio próprio (fallback):** defina a variável de repositório `PAGES_BASE_PATH=/douglasvinicius`, remova o passo "Adicionar domínio customizado (CNAME)" do workflow e o site passará a responder em `linkzera.github.io/douglasvinicius`.
 
-```bash
-# Assets estáticos — espera: Cache-Control: public, max-age=31536000, immutable
-curl -I https://<URL>/_next/static/<arquivo>
+## Caching no GitHub Pages
 
-# HTML — espera: Cache-Control: public, max-age=0, s-maxage=3600, stale-while-revalidate=59
-curl -I https://<URL>/
-```
+O GitHub Pages **não permite customizar headers** de resposta: todo conteúdo é servido com `Cache-Control: max-age=600` e ETag/Last-Modified, então o browser revalida após 10 minutos (304 se inalterado). Os assets do Next em `_next/static/` têm nome versionado por hash, então mudanças de conteúdo geram URLs novas automaticamente — não há risco de stale cache agressivo.
 
-A configuração está em `vercel.json` (para Vercel, aplicada no edge) e em `next.config.ts` (para outras plataformas de deploy).
+O `vercel.json` só se aplica a deploys na Vercel (se o espelho `douglasvinicius.vercel.app` continuar ativo) e é ignorado no GitHub Pages.

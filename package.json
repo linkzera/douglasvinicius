@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "serve out -l 3000",
     "prepare": "husky install",
     "lint": "biome check .",
     "test": "jest",
@@ -16,8 +16,6 @@
     "test:perf:local": "node scripts/run-playwright-perf.js"
   },
   "dependencies": {
-    "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0",
     "next": "^16.2.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
@@ -40,6 +38,7 @@
     "jest-environment-jsdom": "^30.3.0",
     "lighthouse": "^13.0.3",
     "postcss": "^8",
+    "serve": "^14.2.5",
     "tailwindcss": "^4.2.2",
     "ts-jest": "^29.4.6",
     "typescript": "^5"

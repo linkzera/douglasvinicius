@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono } from 'next/font/google'
-import AnalyticsLoader from './components/AnalyticsLoader'
 import './globals.css'
 
 const inter = Inter({
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
   robots: 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1',
   authors: [{ name: 'Douglas Vinicius' }],
   alternates: {
-    canonical: 'https://douglasvinicius.vercel.app/',
+    canonical: 'https://douglasvinicius.com/',
   },
   openGraph: {
     locale: 'pt_BR',
@@ -34,11 +33,11 @@ export const metadata: Metadata = {
     title: 'Douglas Vinicius | Desenvolvedor Backend, Full Stack, Node.js, NestJS e Blockchain',
     description:
       'Portfólio de Douglas Vinicius com foco em backend, full stack, blockchain, Node.js, TypeScript, NestJS, AWS, arquitetura de software e integrações complexas.',
-    url: 'https://douglasvinicius.vercel.app/',
+    url: 'https://douglasvinicius.com/',
     siteName: 'douglasvinicius',
     images: [
       {
-        url: 'https://douglasvinicius.vercel.app/icon-512.png',
+        url: 'https://douglasvinicius.com/icon-512.png',
         alt: 'Identidade visual de Douglas Vinicius',
       },
     ],
@@ -48,7 +47,7 @@ export const metadata: Metadata = {
     title: 'Douglas Vinicius | Desenvolvedor Backend, Full Stack, Node.js, NestJS e Blockchain',
     description:
       'Portfólio de Douglas Vinicius com foco em backend, full stack, blockchain, arquitetura de software e integrações complexas.',
-    images: ['https://douglasvinicius.vercel.app/icon-512.png'],
+    images: ['https://douglasvinicius.com/icon-512.png'],
   },
   icons: {
     icon: [
@@ -70,7 +69,7 @@ const jsonLd = {
     {
       '@type': 'WebSite',
       name: 'douglasvinicius',
-      url: 'https://douglasvinicius.vercel.app/',
+      url: 'https://douglasvinicius.com/',
       inLanguage: 'pt-BR',
       description:
         'Portfólio de Douglas Vinicius com foco em desenvolvimento backend, full stack, blockchain, arquitetura de software e integrações complexas.',
@@ -79,8 +78,8 @@ const jsonLd = {
       '@type': 'Person',
       name: 'Douglas Vinicius',
       alternateName: 'douglasvinicius',
-      url: 'https://douglasvinicius.vercel.app/',
-      image: 'https://douglasvinicius.vercel.app/icon-512.png',
+      url: 'https://douglasvinicius.com/',
+      image: 'https://douglasvinicius.com/icon-512.png',
       jobTitle: 'Desenvolvedor Backend, Full Stack e Blockchain',
       description:
         'Desenvolvedor de software especializado em Node.js, TypeScript, NestJS, React, AWS, arquitetura de software e integrações complexas.',
@@ -118,7 +117,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-gray-950 text-gray-100 antialiased">
         {children}
-        <AnalyticsLoader />
       </body>
     </html>
   )
