@@ -11,7 +11,9 @@ permissions:
 
 jobs:
   e2e-shard:
-    runs-on: ubuntu-latest
+    # ubuntu-latest agora é 26.04 e o Playwright 1.58 não suporta essa imagem;
+    # pinar 24.04 até migrar o Playwright para versão compatível.
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         shard: [0,1,2,3,4]

@@ -33,9 +33,8 @@ CI / PR integration
 - Alternatively, configure a repository secret PERF_TARGET_URL (for cron runs) and set TARGET_URL from that secret.
 
 Vercel Analytics / Speed Insights
-- This project already includes @vercel/analytics and @vercel/speed-insights as dependencies. To enable:
-  1. Go to your Vercel dashboard > Project > Analytics and enable Analytics and Speed Insights.
-  2. Configure any alerts in the Vercel dashboard (for example, notify when Core Web Vitals degrade). See Vercel docs for specifics.
+- @vercel/analytics and @vercel/speed-insights were removed when the site migrated to GitHub Pages (their runtime endpoints only exist on the Vercel platform, so they would just 404).
+- If you need analytics on GitHub Pages, use a host-agnostic option (for example Google Analytics, Plausible or GoatCounter) added directly in `app/layout.tsx`.
 
 Alerts and dashboard minimum
 - Lighthouse CI will fail the workflow if assertions in .lhci.yml are violated (LCP > 2500ms or performance score < 80%).

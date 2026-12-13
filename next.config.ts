@@ -1,44 +1,19 @@
 import type { NextConfig } from 'next'
 
+// Deploy via GitHub Pages (export estático).
+// Com domínio próprio (douglasvinicius.com) o site é servido na raiz e
+// NEXT_PUBLIC_BASE_PATH fica vazio. Para servir em
+// linkzera.github.io/douglasvinicius, defina NEXT_PUBLIC_BASE_PATH=/douglasvinicius.
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || undefined
+
 const nextConfig: NextConfig = {
-  allowedDevOrigins: ['http://127.0.0.1:3000'],
-  async headers() {
-    return [
-      // Long immutable caching for framework runtime and versioned static assets
-      {
-        source: '/_next/static/(.*)',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
-      },
-      {
-        source: '/_next/image/(.*)',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
-      },
-      // Common public assets (icons, manifest)
-      {
-        source: '/favicon-(.*)',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
-      },
-      {
-        source: '/site.webmanifest',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
-        ],
-      },
-      // HTML / SSR responses: short CDN TTL (s-maxage) and allow stale-while-revalidate
-      {
-        source: '/(.*)',
-        headers: [
-          { key: 'Cache-Control', value: 'public, max-age=0, s-maxage=3600, stale-while-revalidate=59' },
-        ],
-      },
-    ]
+  output: 'export',
+  basePath,
+  images: {
+    // Sem o servidor Next.js, o image optimizer não funciona no export estático.
+    unoptimized: true,
   },
+  allowedDevOrigins: ['http://127.0.0.1:3000'],
 }
 
 export default nextConfig
