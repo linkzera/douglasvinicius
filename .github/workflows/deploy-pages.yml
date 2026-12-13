@@ -12,14 +12,11 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -50,11 +47,62 @@ jobs:
       - name: Adicionar domínio customizado (CNAME)
         run: echo 'douglasvinicius.com' > out/CNAME
 
+      - name: Validar artefato antes do upload
+        run: |
+          for file in out/index.html out/404.html out/robots.txt out/CNAME; do
+            if [ ! -s "$file" ]; then
+              echo "Erro: arquivo ausente ou vazio: $file"
+              exit 1
+            fi
+          done
+          grep -q '<title>' out/index.html
+          grep -q 'Douglas Vinicius' out/index.html
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: out
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Smoke check pós-deploy
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          BASE_URL="${PAGE_URL:-https://douglasvinicius.com}"
+          BASE_URL="${BASE_URL%/}"
+          tmp_root=$(mktemp)
+          tmp_robots=$(mktemp)
+          trap 'rm -f "$tmp_root" "$tmp_robots"' EXIT
+
+          for attempt in 1 2 3 4 5 6; do
+            root_status=$(curl -sS --max-time 15 -H "Cache-Control: no-cache" -H "Pragma: no-cache" -o "$tmp_root" -w '%{http_code}' "${BASE_URL}/" || echo "000")
+            robots_status=$(curl -sS --max-time 15 -H "Cache-Control: no-cache" -H "Pragma: no-cache" -o "$tmp_robots" -w '%{http_code}' "${BASE_URL}/robots.txt" || echo "000")
+            root_size=$(wc -c < "$tmp_root" 2>/dev/null || echo "0")
+            robots_size=$(wc -c < "$tmp_robots" 2>/dev/null || echo "0")
+
+            if [ "$root_status" = "200" ] && [ -s "$tmp_root" ] \
+              && grep -q '<title>' "$tmp_root" \
+              && grep -q 'Douglas Vinicius' "$tmp_root" \
+              && [ "$robots_status" = "200" ] && [ -s "$tmp_robots" ]; then
+              echo "Smoke check OK (${BASE_URL}): /=${root_status} (${root_size} bytes), /robots.txt=${robots_status} (${robots_size} bytes)"
+              exit 0
+            fi
+
+            echo "Tentativa ${attempt}/6 falhou (${BASE_URL}): /=${root_status} (${root_size} bytes), /robots.txt=${robots_status} (${robots_size} bytes)"
+            if [ "$attempt" -lt 6 ]; then
+              sleep 10
+            fi
+          done
+
+          echo "Smoke check pós-deploy falhou após 6 tentativas para ${BASE_URL}"
+          exit 1
