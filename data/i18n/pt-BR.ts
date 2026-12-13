@@ -7,6 +7,9 @@ import type { Dictionary } from './types'
  * redirecionamento e títulos dos grupos de skills.
  */
 export const dicionarioPtBr: Dictionary = {
+  seo: {
+    titulo: 'Douglas Vinicius | Engenheiro de Software Backend, Arquitetura, Cloud, IA e Full Stack',
+  },
   idioma: {
     grupo: 'Idioma',
     trocarPara: {
@@ -61,11 +64,23 @@ export const dicionarioPtBr: Dictionary = {
   },
   experiencia: {
     titulo: 'Experiência',
+    empresas: {
+      maestro: 'Maestro ABM',
+      farmie: 'Farmie',
+      interchains: 'Interchains',
+      'game-dev': 'Projeto Confidencial',
+    },
     cargos: {
       maestro: 'Desenvolvedor Backend',
       farmie: 'Full Stack Blockchain',
       interchains: 'Full Stack Blockchain',
       'game-dev': 'Full Stack · Game Dev',
+    },
+    periodos: {
+      maestro: 'Jun/2023 – Atual',
+      farmie: 'Jan/2023 – Jun/2023',
+      interchains: 'Nov/2021 – Jan/2023',
+      'game-dev': 'Jun/2019 – Jun/2021',
     },
     statusAtual: 'Atual',
     localizacao: 'Remoto',
@@ -123,11 +138,18 @@ export const dicionarioPtBr: Dictionary = {
       origem:
         'Plataforma de vinhos gaúchos combinando rastreabilidade em blockchain, e-commerce e jornada digital de autenticidade para o consumidor final.',
     },
+    tags: {
+      'IA Generativa': 'IA Generativa',
+      Multiplataforma: 'Multiplataforma',
+    },
+    placeholderLogo: 'Placeholder de',
   },
   educacao: {
     titulo: 'Educação',
     curso: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
+    estacioPeriodo: 'Nov/2021 – Abr/2024',
     aluraCurso: 'Formação em Desenvolvimento Web & Software',
+    aluraPeriodo: 'Out/2021 – Out/2022',
     concluido: 'Concluído',
     certificado: 'Certificado',
   },

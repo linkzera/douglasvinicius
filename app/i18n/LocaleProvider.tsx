@@ -38,9 +38,10 @@ export default function LocaleProvider({ children }: { children: React.ReactNode
     if (eLocaleValido(salvo)) setIdioma(salvo)
   }, [])
 
-  // Mantém <html lang> em sincronia com o idioma ativo.
+  // Mantém <html lang> e <title> em sincronia com o idioma ativo.
   useEffect(() => {
     document.documentElement.lang = idioma
+    document.title = dicionarios[idioma].seo.titulo
   }, [idioma])
 
   const trocarIdioma = useCallback((novoIdioma: Locale) => {
