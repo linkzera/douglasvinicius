@@ -1,23 +1,14 @@
 type ExperiencePoint = {
   text: string
-  color: string
 }
 
-type TechTag = {
+type Tag = {
   label: string
-  dotClass: string
-}
-
-type IntegrationTag = {
-  label: string
-  dotClass: string
 }
 
 export type Experience = {
   id: string
   company: string
-  logo?: string
-  logoAlt?: string
   role: string
   periodLabel: string
   start: string
@@ -25,16 +16,15 @@ export type Experience = {
   location: string
   status?: string
   points: ExperiencePoint[]
-  tech: TechTag[]
-  integrations?: IntegrationTag[]
-  crms?: IntegrationTag[]
+  tech: Tag[]
+  integrations?: Tag[]
+  crms?: Tag[]
 }
 
 export const experiences: Experience[] = [
   {
     id: 'maestro',
     company: 'Maestro ABM',
-    logoAlt: 'Maestro ABM logo',
     role: 'Desenvolvedor Backend',
     periodLabel: 'Jun/2023 – Atual',
     start: '2023-06',
@@ -42,109 +32,89 @@ export const experiences: Experience[] = [
     location: 'Remoto',
     status: 'Atual',
     points: [
-      { text: 'API multi-tenant escalável', color: 'bg-accent' },
-      {
-        text: 'Performance +40% e custos de infra -53% via DevOps',
-        color: 'bg-emerald-400',
-      },
-      { text: 'IA generativa e agentes autônomos para automação', color: 'bg-violet-400' },
+      { text: 'API multi-tenant escalável' },
+      { text: 'Performance +40% e custos de infra -53% via DevOps' },
+      { text: 'IA generativa e agentes autônomos para automação' },
     ],
-    tech: [
-      { label: 'NestJS', dotClass: 'dot-nest' },
-      { label: 'TypeScript', dotClass: 'dot-ts' },
-      { label: 'AWS', dotClass: 'dot-aws' },
-    ],
+    tech: [{ label: 'NestJS' }, { label: 'TypeScript' }, { label: 'AWS' }],
     integrations: [
-      { label: 'Stripe', dotClass: 'dot-stripe' },
-      { label: 'Firebase', dotClass: 'dot-firebase' },
-      { label: 'Metamask', dotClass: 'dot-metamask' },
-      { label: 'PostgreSQL', dotClass: 'dot-pg' },
-      { label: 'AWS S3', dotClass: 'dot-aws' },
-      { label: 'CodeBuild', dotClass: 'dot-aws' },
-      { label: 'SES', dotClass: 'dot-aws' },
-      { label: 'SQS', dotClass: 'dot-aws' },
-      { label: 'OpenAI', dotClass: 'dot-openai' },
+      { label: 'Stripe' },
+      { label: 'Firebase' },
+      { label: 'Metamask' },
+      { label: 'PostgreSQL' },
+      { label: 'AWS S3' },
+      { label: 'CodeBuild' },
+      { label: 'SES' },
+      { label: 'SQS' },
+      { label: 'OpenAI' },
     ],
     crms: [
-      { label: 'HubSpot', dotClass: 'dot-hubspot' },
-      { label: 'Ploomes', dotClass: 'dot-ploomes' },
-      { label: 'Dynamics 365', dotClass: 'dot-dynamics' },
-      { label: 'Pipedrive', dotClass: 'dot-pipedrive' },
-      { label: 'Freshsales', dotClass: 'dot-freshsales' },
-      { label: 'PipeRun', dotClass: 'dot-piperun' },
-      { label: 'ActiveCampaign', dotClass: 'dot-activecampaign' },
-      { label: 'LinkedIn', dotClass: 'dot-linkedin' },
-      { label: 'Omie', dotClass: 'dot-omie' },
-      { label: 'Bitrix24', dotClass: 'dot-bitrix24' },
-      { label: 'Tldv', dotClass: 'dot-tldv' },
-      { label: 'Mautic', dotClass: 'dot-mautic' },
+      { label: 'HubSpot' },
+      { label: 'Ploomes' },
+      { label: 'Dynamics 365' },
+      { label: 'Pipedrive' },
+      { label: 'Freshsales' },
+      { label: 'PipeRun' },
+      { label: 'ActiveCampaign' },
+      { label: 'LinkedIn' },
+      { label: 'Omie' },
+      { label: 'Bitrix24' },
+      { label: 'Tldv' },
+      { label: 'Mautic' },
     ],
   },
   {
     id: 'farmie',
     company: 'Farmie',
-    logo: 'https://www.farmie.io/_next/image?url=%2Flogo.png&w=256&q=75',
-    logoAlt: 'Farmie logo',
     role: 'Full Stack Blockchain',
     periodLabel: 'Jan/2023 – Jun/2023',
     start: '2023-01',
     end: '2023-06',
     location: 'Remoto',
     points: [
-      { text: 'Dashboard web/mobile para agronegócio', color: 'bg-accent' },
-      { text: 'Gateway de pagamento e autenticação integrados', color: 'bg-accent' },
-      {
-        text: 'Smart contracts em Solidity/Hardhat (Polygon, Solana) com Vitest',
-        color: 'bg-violet-400',
-      },
+      { text: 'Dashboard web/mobile para agronegócio' },
+      { text: 'Gateway de pagamento e autenticação integrados' },
+      { text: 'Smart contracts em Solidity/Hardhat (Polygon, Solana) com Vitest' },
     ],
     tech: [
-      { label: 'Next.js', dotClass: 'dot-next' },
-      { label: 'Fastify', dotClass: 'dot-fastify' },
-      { label: 'TailwindCSS', dotClass: 'dot-tailwind' },
-      { label: 'Solidity', dotClass: 'dot-sol' },
-      { label: 'Hardhat', dotClass: 'dot-hardhat' },
-      { label: 'Stripe', dotClass: 'dot-stripe' },
-      { label: 'Firebase', dotClass: 'dot-firebase' },
-      { label: 'Web3', dotClass: 'dot-eth' },
-      { label: 'Vitest', dotClass: 'dot-green' },
-      { label: 'Styled Components', dotClass: 'dot-pink' },
+      { label: 'Next.js' },
+      { label: 'Fastify' },
+      { label: 'TailwindCSS' },
+      { label: 'Solidity' },
+      { label: 'Hardhat' },
+      { label: 'Stripe' },
+      { label: 'Firebase' },
+      { label: 'Web3' },
+      { label: 'Vitest' },
+      { label: 'Styled Components' },
     ],
   },
   {
     id: 'interchains',
     company: 'Interchains',
-    logo: 'https://interchains.vercel.app/icon.png',
-    logoAlt: 'Interchains logo',
     role: 'Full Stack Blockchain',
     periodLabel: 'Nov/2021 – Jan/2023',
     start: '2021-11',
     end: '2023-01',
     location: 'Remoto',
     points: [
-      { text: 'Desenvolvimento frontend multi-framework', color: 'bg-accent' },
-      {
-        text: 'APIs REST com autenticação JWT e múltiplos bancos',
-        color: 'bg-accent',
-      },
-      {
-        text: 'Integração de carteiras e smart contracts para plataformas DeFi',
-        color: 'bg-violet-400',
-      },
+      { text: 'Desenvolvimento frontend multi-framework' },
+      { text: 'APIs REST com autenticação JWT e múltiplos bancos' },
+      { text: 'Integração de carteiras e smart contracts para plataformas DeFi' },
     ],
     tech: [
-      { label: 'React', dotClass: 'dot-react' },
-      { label: 'Next.js', dotClass: 'dot-next' },
-      { label: 'Angular', dotClass: 'dot-angular' },
-      { label: 'Fastify', dotClass: 'dot-fastify' },
-      { label: 'PostgreSQL', dotClass: 'dot-pg' },
-      { label: 'MySQL', dotClass: 'dot-mysql' },
-      { label: 'Firebase', dotClass: 'dot-firebase' },
-      { label: 'Metamask', dotClass: 'dot-metamask' },
-      { label: 'DeFi', dotClass: 'dot-eth' },
-      { label: 'Chakra UI', dotClass: 'dot-go' },
-      { label: 'React Query', dotClass: 'dot-orange' },
-      { label: 'Phantom', dotClass: 'dot-purple' },
+      { label: 'React' },
+      { label: 'Next.js' },
+      { label: 'Angular' },
+      { label: 'Fastify' },
+      { label: 'PostgreSQL' },
+      { label: 'MySQL' },
+      { label: 'Firebase' },
+      { label: 'Metamask' },
+      { label: 'DeFi' },
+      { label: 'Chakra UI' },
+      { label: 'React Query' },
+      { label: 'Phantom' },
     ],
   },
   {
@@ -156,29 +126,17 @@ export const experiences: Experience[] = [
     end: '2021-06',
     location: 'Remoto',
     points: [
-      {
-        text: 'Servidor de jogos com 500+ usuários ativos',
-        color: 'bg-yellow-400',
-      },
-      {
-        text: 'Engine de jogo customizada, liderando equipe de 4 pessoas',
-        color: 'bg-accent',
-      },
-      {
-        text: 'Web app e aplicativo mobile com API REST integrada',
-        color: 'bg-accent',
-      },
-      {
-        text: 'Automações via bots no Discord para o servidor do jogo',
-        color: 'bg-indigo-400',
-      },
+      { text: 'Servidor de jogos com 500+ usuários ativos' },
+      { text: 'Engine de jogo customizada, liderando equipe de 4 pessoas' },
+      { text: 'Web app e aplicativo mobile com API REST integrada' },
+      { text: 'Automações via bots no Discord para o servidor do jogo' },
     ],
     tech: [
-      { label: 'React', dotClass: 'dot-react' },
-      { label: 'React Native', dotClass: 'dot-react' },
-      { label: 'Node.js', dotClass: 'dot-node' },
-      { label: 'MySQL', dotClass: 'dot-mysql' },
-      { label: 'Lua', dotClass: 'dot-lua' },
+      { label: 'React' },
+      { label: 'React Native' },
+      { label: 'Node.js' },
+      { label: 'MySQL' },
+      { label: 'Lua' },
     ],
   },
 ]

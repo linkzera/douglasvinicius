@@ -1,11 +1,19 @@
 import type { Metadata } from 'next'
-import { Inter, JetBrains_Mono } from 'next/font/google'
+import { Fraunces, Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
 const inter = Inter({
   subsets: ['latin'],
   weight: ['400', '700'],
   variable: '--font-inter',
+  display: 'swap',
+  preload: true,
+})
+
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-fraunces',
   display: 'swap',
   preload: true,
 })
@@ -39,6 +47,9 @@ export const metadata: Metadata = {
       {
         url: 'https://douglasvinicius.com/icon-512.png',
         alt: 'Identidade visual de Douglas Vinicius',
+        width: 512,
+        height: 512,
+        type: 'image/png',
       },
     ],
   },
@@ -59,7 +70,7 @@ export const metadata: Metadata = {
   },
   manifest: '/site.webmanifest',
   other: {
-    'theme-color': '#818cf8',
+    'theme-color': '#e07a5f',
   },
 }
 
@@ -67,15 +78,18 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'WebSite',
-      name: 'douglasvinicius',
+      '@type': 'ProfilePage',
+      '@id': 'https://douglasvinicius.com/#profile',
       url: 'https://douglasvinicius.com/',
+      name: 'Douglas Vinicius — Desenvolvedor Backend, Full Stack e Blockchain',
       inLanguage: 'pt-BR',
       description:
         'Portfólio de Douglas Vinicius com foco em desenvolvimento backend, full stack, blockchain, arquitetura de software e integrações complexas.',
+      mainEntity: { '@id': 'https://douglasvinicius.com/#person' },
     },
     {
       '@type': 'Person',
+      '@id': 'https://douglasvinicius.com/#person',
       name: 'Douglas Vinicius',
       alternateName: 'douglasvinicius',
       url: 'https://douglasvinicius.com/',
@@ -88,6 +102,17 @@ const jsonLd = {
         'https://www.linkedin.com/in/douglasvinicius1/',
         'https://github.com/linkzera',
       ],
+      knowsLanguage: ['pt-BR', 'en'],
+      nationality: { '@type': 'Country', name: 'Brasil' },
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Maestro ABM',
+        url: 'https://maestroabm.com/',
+      },
+      alumniOf: {
+        '@type': 'EducationalOrganization',
+        name: 'Universidade Estácio de Sá',
+      },
       knowsAbout: [
         'Node.js',
         'TypeScript',
@@ -108,14 +133,19 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-br" className={`scroll-smooth ${inter.variable} ${jetbrainsMono.variable}`}>
+    <html
+      lang="pt-br"
+      className={`scroll-smooth ${inter.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
+        <link rel="me" href="https://www.linkedin.com/in/douglasvinicius1/" />
+        <link rel="me" href="https://github.com/linkzera" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="bg-gray-950 text-gray-100 antialiased">
+      <body className="bg-ink text-paper antialiased">
         {children}
       </body>
     </html>

@@ -1,130 +1,97 @@
-import SectionHeading from './SectionHeading'
-import LogoImage from './LogoImage'
-import { experiences } from '../../../data/home/experiences'
+'use client'
 
-const headingIcon = (
-  <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-    <rect x="2" y="7" width="20" height="14" rx="2" />
-    <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" />
-  </svg>
-)
+import SectionHeading from './SectionHeading'
+import { experiences } from '../../../data/home/experiences'
+import { useLocale } from '../../i18n/LocaleProvider'
+
+function joinLabels(items: { label: string }[]) {
+  return items.map((item) => item.label).join(' · ')
+}
 
 export default function ExperienceSection() {
-  return (
-    <section id="experiencia" className="py-20">
-      <div className="fade-in">
-        <SectionHeading number="02" title="Experiência" icon={headingIcon} />
+  const { dicionario } = useLocale()
 
-        <div className="relative space-y-8">
+  return (
+    <section id="experiencia" aria-labelledby="experiencia-heading" className="py-20 sm:py-24">
+      <div className="fade-in">
+        <SectionHeading number="02" title={dicionario.experiencia.titulo} headingId="experiencia-heading" />
+
+        <div className="relative">
           <div
             aria-hidden="true"
-            className="absolute left-[7px] sm:left-[8px] top-2 bottom-2 w-px bg-gradient-to-b from-accent/50 via-gray-700/60 to-gray-700/20"
+            className="absolute left-0 top-2 bottom-2 w-px bg-line"
           />
 
-          {experiences.map((experience, index) => (
-            <article
-              key={experience.id}
-              className="relative pl-5 sm:pl-7 fade-in"
-              data-delay={index + 1}
-              data-start={experience.start}
-              data-end={experience.end}
-            >
-              <div className="absolute left-0 top-1.5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-gray-700 border-2 border-gray-950" />
-              <div className="p-4 sm:p-5 rounded-xl bg-gray-900/30 border border-gray-800/40 hover:border-gray-700/60 transition-colors">
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2 mb-3">
+          <div className="space-y-16">
+            {experiences.map((experience, index) => (
+              <article
+                key={experience.id}
+                className="relative pl-6 sm:pl-10 fade-in"
+                data-delay={index + 1}
+                data-start={experience.start}
+                data-end={experience.end}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-[4.5px] top-2.5 w-2 h-2 rounded-full border ${
+                    experience.status ? 'bg-accent border-accent' : 'bg-ink border-line'
+                  }`}
+                />
+
+                <header className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 sm:gap-6 mb-5">
                   <div>
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <LogoImage
-                        src={experience.logo}
-                        alt={experience.logoAlt ?? `Logo de ${experience.company}`}
-                        size="sm"
-                      />
-                      <h3 className="text-base font-semibold text-white">{experience.company}</h3>
+                    <div className="flex items-baseline gap-3 flex-wrap">
+                      <h3 className="font-serif text-xl sm:text-2xl tracking-tight text-paper">
+                        {experience.company}
+                      </h3>
                       {experience.status && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse inline-block"></span>
-                          {experience.status}
+                        <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent">
+                          {dicionario.experiencia.statusAtual}
                         </span>
                       )}
                     </div>
-                    <p className="text-accent text-sm font-medium mt-0.5">{experience.role}</p>
+                    <p className="text-paper-dim text-sm mt-1">
+                      {dicionario.experiencia.cargos[experience.id]}
+                    </p>
                   </div>
-                  <div className="self-start text-left sm:text-right sm:self-auto w-full sm:w-44">
-                    <span className="text-gray-500 text-xs font-mono sm:whitespace-nowrap">{experience.periodLabel}</span>
-                    <span className="consolidated-duration text-gray-300 text-xs font-mono"></span>
-                    <div className="flex items-center gap-1 justify-start sm:justify-end mt-1">
-                      <svg className="w-3 h-3 text-gray-600" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                        <rect x="2" y="3" width="20" height="14" rx="2" />
-                        <path d="M8 21h8M12 17v4" />
-                      </svg>
-                      <span className="text-xs text-gray-600">{experience.location}</span>
-                    </div>
+                  <div className="font-mono text-xs text-paper-faint sm:text-right sm:shrink-0">
+                    <span className="whitespace-nowrap">{experience.periodLabel}</span>
+                    <span className="consolidated-duration"></span>
+                    <span className="block mt-0.5">{dicionario.experiencia.localizacao}</span>
                   </div>
-                </div>
+                </header>
 
-                <ul className="exp-list space-y-1.5 text-sm text-gray-400">
-                  {experience.points.map((point) => (
-                    <li key={point.text} className="flex gap-2 items-center">
-                      <span className={`w-2 h-2 rounded-full shrink-0 ${point.color}`}></span>
-                      <span className="min-w-0">{point.text}</span>
+                <ul className="space-y-2.5 text-sm text-paper-dim max-w-2xl">
+                  {dicionario.experiencia.pontos[experience.id].map((ponto) => (
+                    <li key={ponto} className="flex gap-3">
+                      <span aria-hidden="true" className="text-paper-faint shrink-0 select-none">—</span>
+                      <span className="min-w-0">{ponto}</span>
                     </li>
                   ))}
                 </ul>
 
                 {experience.tech.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-gray-800/40">
-                    {experience.tech.map((tag) => (
-                      <span
-                        key={tag.label}
-                        className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"
-                      >
-                        <span className={`w-2 h-2 rounded-full ${tag.dotClass}`}></span>
-                        {tag.label}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="font-mono text-xs text-paper-faint mt-6 max-w-2xl leading-relaxed">
+                    {joinLabels(experience.tech)}
+                  </p>
                 )}
 
                 {experience.integrations && experience.integrations.length > 0 && (
-                  <div className="space-y-2 mt-4">
-                    <div className="text-xs font-semibold uppercase tracking-widest text-gray-300 mb-1.5">
-                      Integrações principais
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {experience.integrations.map((integration) => (
-                        <span
-                          key={integration.label}
-                          className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"
-                        >
-                          <span className={`w-2 h-2 rounded-full ${integration.dotClass}`}></span>
-                          {integration.label}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                  <p className="font-mono text-xs text-paper-faint mt-3 max-w-2xl leading-relaxed">
+                    <span className="text-paper-dim/70">{dicionario.experiencia.rotuloIntegracoes} · </span>
+                    {joinLabels(experience.integrations)}
+                  </p>
                 )}
 
                 {experience.crms && experience.crms.length > 0 && (
-                  <>
-                    <div className="text-xs font-semibold uppercase tracking-widest text-gray-300 mt-3 mb-1.5">
-                      CRMs
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {experience.crms.map((crm) => (
-                        <span
-                          key={crm.label}
-                          className="flex items-center gap-1 text-xs px-2 py-0.5 rounded-full bg-gray-800/80 text-gray-400"
-                        >
-                          <span className={`w-2 h-2 rounded-full ${crm.dotClass}`}></span>
-                          {crm.label}
-                        </span>
-                      ))}
-                    </div>
-                  </>
+                  <p className="font-mono text-xs text-paper-faint mt-2 max-w-2xl leading-relaxed">
+                    <span className="text-paper-dim/70">{dicionario.experiencia.rotuloCrms} · </span>
+                    {joinLabels(experience.crms)}
+                  </p>
                 )}
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

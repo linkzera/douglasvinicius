@@ -1,71 +1,53 @@
+'use client'
+
 import SectionHeading from './SectionHeading'
 import LogoImage from './LogoImage'
 import { projects } from '../../../data/home/projects'
-
-const headingIcon = (
-  <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-    <path d="m15 14 5-5-5-5" />
-    <path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5v0A5.5 5.5 0 0 0 9.5 20H13" />
-  </svg>
-)
+import { useLocale } from '../../i18n/LocaleProvider'
 
 export default function ProjectsSection() {
+  const { dicionario } = useLocale()
+
   return (
-    <section id="projetos" className="py-20">
+    <section id="projetos" aria-labelledby="projetos-heading" className="py-20 sm:py-24">
       <div className="fade-in">
-        <SectionHeading number="04" title="Projetos" icon={headingIcon} />
+        <SectionHeading number="04" title={dicionario.projetos.titulo} headingId="projetos-heading" />
 
         <div className="grid sm:grid-cols-2 gap-5">
           {projects.map((project) => (
-            <div key={project.id} className="relative group">
+            <div key={project.id} className="group">
               <a
                 href={project.href}
                 target="_blank"
                 rel="noopener"
-                className="project-card block rounded-xl border border-gray-800 bg-gray-900/50 p-5"
+                className="project-card flex flex-col h-full rounded-lg border border-line bg-transparent p-6"
               >
-                <div className="flex items-start justify-between mb-3 gap-2">
-                  <div className="flex items-center gap-2">
+                <div className="flex items-start justify-between gap-3 mb-4">
+                  <div className="flex items-center gap-3 min-w-0">
                     <LogoImage src={project.logo} alt={project.logoAlt} size="md" />
-                    <h3 className="font-semibold text-white group-hover:text-accent transition-colors">
+                    <h3 className="font-serif text-xl tracking-tight text-paper group-hover:text-accent transition-colors truncate">
                       {project.name}
                     </h3>
                   </div>
                   <svg
-                    className="w-4 h-4 text-gray-600 group-hover:text-accent transition-colors shrink-0 mt-1"
+                    className="w-4 h-4 text-paper-faint group-hover:text-accent transition-colors shrink-0 mt-1.5"
                     fill="none"
                     stroke="currentColor"
-                    strokeWidth="2"
+                    strokeWidth="1.8"
                     viewBox="0 0 24 24"
+                    aria-hidden="true"
                   >
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
+                    <path d="M7 17 17 7" />
+                    <path d="M9 7h8v8" />
                   </svg>
                 </div>
-                <p className="text-gray-400 text-sm leading-relaxed mb-4">{project.description}</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="text-xs px-2 py-0.5 rounded-full bg-gray-800 text-gray-400">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+                <p className="text-paper-dim text-sm leading-relaxed mb-5">
+                  {dicionario.projetos.descricoes[project.id]}
+                </p>
+                <p className="font-mono text-xs text-paper-faint mt-auto">
+                  {project.tags.join(' · ')}
+                </p>
               </a>
-
-              {/* Preview panel — hidden on mobile, appears on hover on md+ */}
-              <div className="project-preview hidden md:block">
-                <div className="project-preview-chrome">
-                  <span /><span /><span />
-                  <div className="project-preview-url">{project.href.replace('https://', '')}</div>
-                </div>
-                <img
-                  src={`https://image.thum.io/get/width/800/crop/500/${project.href}`}
-                  alt={`Preview de ${project.name}`}
-                  loading="lazy"
-                  className="w-full h-[160px] object-cover object-top"
-                />
-              </div>
             </div>
           ))}
         </div>

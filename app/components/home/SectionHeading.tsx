@@ -1,19 +1,19 @@
-import type { ReactNode } from 'react'
-
 type Props = {
   number: string
   title: string
-  icon: ReactNode
+  headingId?: string
 }
 
-export default function SectionHeading({ number, title, icon }: Props) {
+export default function SectionHeading({ number, title, headingId }: Props) {
   return (
-    <div className="flex items-center gap-3 mb-10">
-      <span className="section-num">{number}</span>
-      <div className="w-5 h-5 rounded-md bg-accent/15 border border-accent/25 flex items-center justify-center text-accent">
-        {icon}
-      </div>
-      <h2 className="text-2xl font-bold">{title}</h2>
+    <div className="mb-12">
+      <p className="section-num mb-3">
+        {number}.
+      </p>
+      <h2 id={headingId} className="font-serif text-3xl sm:text-4xl tracking-tight text-paper">
+        {title}
+      </h2>
+      <div className="h-px w-full bg-line mt-8" aria-hidden="true"></div>
     </div>
   )
 }
