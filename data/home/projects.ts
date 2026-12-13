@@ -2,7 +2,7 @@ export type Project = {
   id: string
   name: string
   href: string
-  logo: string
+  logo?: string
   logoAlt: string
   description: string
   tags: string[]
@@ -13,8 +13,6 @@ export const projects: Project[] = [
     id: 'maestro',
     name: 'Maestro ABM',
     href: 'https://maestroabm.com/',
-    logo:
-      'https://media.licdn.com/dms/image/v2/C4D0BAQF8ZlAj2-R7BQ/company-logo_200_200/company-logo_200_200/0/1644257804703/maestroabm_logo?e=1775088000&v=beta&t=046rQ3nM0G9GLrqiUWKXbGAv1DClpLk3t7QsOgV_eis',
     logoAlt: 'Maestro ABM logo',
     description:
       'Plataforma ABM B2B com automação de vendas por IA. API multi-tenant em NestJS, integrações AWS e CRMs.',
