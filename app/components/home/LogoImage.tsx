@@ -15,14 +15,14 @@ const sizeClasses = {
 
 export default function LogoImage({ src, alt, size }: LogoImageProps) {
   const [hasError, setHasError] = useState(!src)
-  const shapeClasses = `${sizeClasses[size]} rounded-full border border-gray-800/40 shadow-sm shrink-0`
+  const shapeClasses = `${sizeClasses[size]} rounded-full border border-line-soft shrink-0`
 
   if (hasError) {
     return (
       <span
         role="img"
         aria-label={`Placeholder de ${alt}`}
-        className={`${shapeClasses} inline-flex items-center justify-center bg-gray-800 text-gray-400`}
+        className={`${shapeClasses} inline-flex items-center justify-center bg-ink-raise text-paper-faint`}
       >
         <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M4 20V7l8-4 8 4v13H4Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />

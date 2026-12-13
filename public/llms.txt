@@ -1,0 +1,50 @@
+# Douglas Vinicius — Desenvolvedor Backend, Full Stack & Blockchain
+
+> Portfólio de Douglas Vinicius: desenvolvedor backend e full stack com 6+ anos de experiência em Node.js, TypeScript, NestJS, React, AWS, arquitetura de software (DDD, Clean Architecture, microserviços), blockchain e integrações complexas. Atua remoto desde o Brasil, em português e inglês.
+
+Site: https://douglasvinicius.com/
+
+## Contato
+
+- E-mail: douglasviniciusenator@gmail.com
+- LinkedIn: https://www.linkedin.com/in/douglasvinicius1/
+- GitHub: https://github.com/linkzera
+
+## Sobre
+
+Desenvolvedor de software com sólida experiência em backend, full stack, blockchain e liderança de equipes. Histórico consistente de entregas de alto impacto — ganhos de performance superiores a 40% e redução de custos em mais de 50%. Expertise em arquitetura de software (DDD, TDD, Clean Architecture, Hexagonal, Event-Driven, microserviços). Ampla vivência com integrações complexas — CRMs, IA generativa e gateways de pagamento.
+
+## Experiência
+
+- **Maestro ABM** — Desenvolvedor Backend (Jun/2023 até o momento, Remoto): API multi-tenant escalável; performance +40% e redução de custos de infraestrutura em -53% via DevOps; IA generativa e agentes autônomos para automação. Stack: NestJS, TypeScript, AWS. Integrações: Stripe, Firebase, Metamask, PostgreSQL, AWS S3, CodeBuild, SES, SQS, OpenAI. CRMs: HubSpot, Ploomes, Dynamics 365, Pipedrive, Freshsales, PipeRun, ActiveCampaign, LinkedIn, Omie, Bitrix24, Tldv, Mautic.
+- **Farmie** — Full Stack Blockchain (Jan/2023 – Jun/2023, Remoto): dashboard web/mobile para agronegócio; gateway de pagamento e autenticação integrados; smart contracts em Solidity/Hardhat (Polygon, Solana) com Vitest. Stack: Next.js, Fastify, TailwindCSS, Solidity, Hardhat, Stripe, Firebase, Web3, Styled Components.
+- **Interchains** — Full Stack Blockchain (Nov/2021 – Jan/2023, Remoto): desenvolvimento frontend multi-framework; APIs REST com autenticação JWT e múltiplos bancos; integração de carteiras e smart contracts para plataformas DeFi. Stack: React, Next.js, Angular, Fastify, PostgreSQL, MySQL, Firebase, Metamask, Chakra UI, React Query, Phantom.
+- **Projeto Confidencial** — Full Stack · Game Dev (Jun/2019 – Jun/2021, Remoto): servidor de jogos com 500+ usuários ativos; engine de jogo customizada liderando equipe de 4 pessoas; web app e aplicativo mobile com API REST; automações via bots no Discord. Stack: React, React Native, Node.js, MySQL, Lua.
+
+## Projetos
+
+- [Maestro ABM](https://maestroabm.com/) — Plataforma ABM B2B com automação de vendas por IA. API multi-tenant em NestJS, integrações AWS e CRMs. Tags: NestJS, TypeScript, AWS, IA Generativa.
+- [Farmie](https://www.farmie.io/) — Plataforma Web3 para agronegócio. Dashboard full stack, smart contracts em Solidity e integração Stripe. Tags: Next.js, Solidity, Web3, Stripe.
+- [TokenizeMe](https://www.tokenizeme.co/) — Tokenização de ativos reais. Interfaces Web3, integração com Metamask e smart contracts EVM. Tags: React.js, Ethereum, Metamask, DeFi.
+- [Origem RS](https://www.vinhosdobrasil.com/) — Plataforma de vinhos gaúchos com rastreabilidade blockchain, e-commerce e experiência para o consumidor. Tags: Full Stack, Blockchain, E-commerce.
+
+## Habilidades
+
+- Linguagens: TypeScript, JavaScript, Python, Golang, Rust, Java, Solidity
+- Frameworks: NestJS, Fastify, React.js, Next.js, Angular, Tailwind
+- Blockchain: Ethereum, Polygon, Solana, CELO, Hardhat, Ethers.js
+- DevOps & Cloud: AWS EC2, AWS S3, CodePipeline, Docker, GitHub Actions
+- Banco de Dados: PostgreSQL, MySQL, MongoDB, Prisma ORM
+- Outros: Firebase, Stripe, OpenAI API, Postman
+
+## Educação
+
+- Universidade Estácio de Sá — Tecnólogo em Análise e Desenvolvimento de Sistemas (Nov/2021 – Abr/2024, concluído).
+- Workshop Digibee Hybrid Integration Platform — Digibee (certificado).
+
+## Fatos rápidos
+
+- Base: Remoto · Brasil
+- Idiomas: Português (nativo) · Inglês (profissional)
+- Anos de experiência: 6+
+- Destaques: performance +40%, redução de custos -53%, API multi-tenant, smart contracts Solidity

@@ -1,32 +1,34 @@
+'use client'
+
 import SectionHeading from './SectionHeading'
 import { skillGroups } from '../../../data/home/skills'
-
-const headingIcon = (
-  <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-    <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z" />
-  </svg>
-)
+import { useLocale } from '../../i18n/LocaleProvider'
 
 export default function SkillsSection() {
-  return (
-    <section id="skills" className="py-20">
-      <div className="fade-in">
-        <SectionHeading number="03" title="Habilidades Técnicas" icon={headingIcon} />
+  const { dicionario } = useLocale()
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {skillGroups.map((group) => (
-            <article key={group.title} className="p-4 rounded-xl bg-gray-900/40 border border-gray-800/60">
-              <div className="flex items-center gap-2 mb-3">
-                {group.icon}
-                <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-widest">{group.title}</h3>
+  return (
+    <section id="skills" aria-labelledby="skills-heading" className="py-20 sm:py-24">
+      <div className="fade-in">
+        <SectionHeading number="03" title={dicionario.skills.titulo} headingId="skills-heading" />
+
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {skillGroups.map((group, index) => (
+            <article
+              key={group.title}
+              className="rounded-lg border border-line bg-ink-raise/40 p-5 sm:p-6"
+            >
+              <div className="flex items-baseline justify-between mb-5">
+                <h3 className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-accent">
+                  {dicionario.skills.grupos[group.title]}
+                </h3>
+                <span aria-hidden="true" className="font-mono text-[0.65rem] text-paper-faint">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
               </div>
               <div className="flex flex-wrap gap-2">
                 {group.skills.map((skill) => (
-                  <span
-                    key={skill.label}
-                    className="skill-badge flex items-center gap-1.5 text-sm px-3 py-1 rounded-full text-gray-200"
-                  >
-                    <span className={`integration-dot ${skill.dotClass}`} aria-hidden></span>
+                  <span key={skill.label} className="skill-badge">
                     {skill.label}
                   </span>
                 ))}
