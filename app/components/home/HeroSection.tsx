@@ -50,7 +50,7 @@ export default function HeroSection() {
           <span>{dicionario.hero.idiomas}</span>
           <span aria-hidden="true" className="text-paper-faint">—</span>
           <span>
-            <span className="counter text-paper-dim" data-target="6">0</span> {dicionario.hero.anosExperiencia}
+            <span className="counter text-paper-dim" data-target="7">0</span> {dicionario.hero.anosExperiencia}
           </span>
         </p>
       </div>
