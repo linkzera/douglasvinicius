@@ -1,4 +1,5 @@
 import SectionHeading from './SectionHeading'
+import LogoImage from './LogoImage'
 import { projects } from '../../../data/home/projects'
 
 const headingIcon = (
@@ -25,16 +26,7 @@ export default function ProjectsSection() {
               >
                 <div className="flex items-start justify-between mb-3 gap-2">
                   <div className="flex items-center gap-2">
-                    <img
-                      src={project.logo}
-                      alt={project.logoAlt}
-                      width={32}
-                      height={32}
-                      loading="lazy"
-                      decoding="async"
-                      fetchPriority="low"
-                      className="w-8 h-8 rounded-full object-cover border border-gray-800/30 shadow-sm shrink-0"
-                    />
+                    <LogoImage src={project.logo} alt={project.logoAlt} size="md" />
                     <h3 className="font-semibold text-white group-hover:text-accent transition-colors">
                       {project.name}
                     </h3>

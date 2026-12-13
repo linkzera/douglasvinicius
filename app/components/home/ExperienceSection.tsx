@@ -1,4 +1,5 @@
 import SectionHeading from './SectionHeading'
+import LogoImage from './LogoImage'
 import { experiences } from '../../../data/home/experiences'
 
 const headingIcon = (
@@ -33,18 +34,11 @@ export default function ExperienceSection() {
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-2 mb-3">
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
-                      {experience.logo && (
-                        <img
-                          src={experience.logo}
-                          alt={experience.logoAlt ?? `${experience.company} logo`}
-                          width={24}
-                          height={24}
-                          loading="lazy"
-                          decoding="async"
-                          fetchPriority="low"
-                          className="w-6 h-6 rounded-full object-cover border border-gray-800/40 shadow-sm"
-                        />
-                      )}
+                      <LogoImage
+                        src={experience.logo}
+                        alt={experience.logoAlt ?? `Logo de ${experience.company}`}
+                        size="sm"
+                      />
                       <h3 className="text-base font-semibold text-white">{experience.company}</h3>
                       {experience.status && (
                         <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-medium">
