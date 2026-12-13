@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "serve out -l 3000",
-    "prepare": "husky install",
+    "prepare": "husky",
     "lint": "biome check .",
     "test": "jest",
     "test:coverage": "jest --coverage",
