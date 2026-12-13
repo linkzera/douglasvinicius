@@ -14,6 +14,10 @@ export default defineConfig({
     actionTimeout: 20_000,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    // Local: defina PLAYWRIGHT_CHANNEL=chrome (ou msedge) para reaproveitar o
+    // navegador instalado na máquina, sem baixar o Chromium do Playwright.
+    // Sem a variável (CI), usa o Chromium padrão do Playwright.
+    ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}),
   },
   projects: [
     {
