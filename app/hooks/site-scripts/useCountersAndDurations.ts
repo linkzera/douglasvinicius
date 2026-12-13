@@ -54,10 +54,12 @@ export function useCountersAndDurations() {
     }
 
     function fmt(totalMonths: number): string {
+      const lang = (document.documentElement.lang || '').toLowerCase()
+      const yearSuffix = lang.startsWith('en') ? 'y' : 'a'
       const years = Math.floor(totalMonths / 12)
       const months = totalMonths % 12
       let result = ''
-      if (years > 0) result += `${years}a`
+      if (years > 0) result += `${years}${yearSuffix}`
       if (months > 0) result += `${result ? ' ' : ''}${months}m`
       return result || '0m'
     }
@@ -73,9 +75,25 @@ export function useCountersAndDurations() {
       el.textContent = fmt(Math.max(0, months))
     }
 
-    document.querySelectorAll('.consolidated-duration').forEach((el) => {
-      computeFor(el)
-      el.classList.add('block', 'mt-0.5', 'sm:inline-block', 'sm:ml-2', 'sm:align-middle')
+    function updateAllDurations() {
+      document.querySelectorAll('.consolidated-duration').forEach((el) => {
+        computeFor(el)
+        el.classList.add('block', 'mt-0.5', 'sm:inline-block', 'sm:ml-2', 'sm:align-middle')
+      })
+    }
+
+    updateAllDurations()
+
+    const langObserver =
+      typeof MutationObserver !== 'undefined'
+        ? new MutationObserver(() => {
+            updateAllDurations()
+          })
+        : null
+
+    langObserver?.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang'],
     })
 
     return () => {
@@ -85,6 +103,7 @@ export function useCountersAndDurations() {
       })
       rafMap.clear()
       counterObserver.disconnect()
+      langObserver?.disconnect()
     }
   }, [])
 }

@@ -45,7 +45,7 @@ export default function ProjectsSection() {
                   {dicionario.projetos.descricoes[project.id]}
                 </p>
                 <p className="font-mono text-xs text-paper-faint mt-auto">
-                  {project.tags.join(' · ')}
+                  {project.tags.map((tag) => dicionario.projetos.tags[tag] ?? tag).join(' · ')}
                 </p>
               </a>
             </div>

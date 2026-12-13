@@ -21,6 +21,9 @@ export type SegmentoParagrafo = {
 
 /** Dicionário completo do site: todo texto visível passa por aqui. */
 export type Dictionary = {
+  seo: {
+    titulo: string
+  }
   idioma: {
     grupo: string
     trocarPara: Record<Locale, string>
@@ -52,7 +55,9 @@ export type Dictionary = {
   }
   experiencia: {
     titulo: string
+    empresas: Record<ExperienceId, string>
     cargos: Record<ExperienceId, string>
+    periodos: Record<ExperienceId, string>
     statusAtual: string
     localizacao: string
     pontos: Record<ExperienceId, string[]>
@@ -66,11 +71,15 @@ export type Dictionary = {
   projetos: {
     titulo: string
     descricoes: Record<ProjectId, string>
+    tags: Record<string, string>
+    placeholderLogo: string
   }
   educacao: {
     titulo: string
     curso: string
+    estacioPeriodo: string
     aluraCurso: string
+    aluraPeriodo: string
     concluido: string
     certificado: string
   }

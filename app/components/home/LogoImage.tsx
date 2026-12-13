@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useLocale } from '../../i18n/LocaleProvider'
 
 type LogoImageProps = {
   src?: string
@@ -14,6 +15,7 @@ const sizeClasses = {
 }
 
 export default function LogoImage({ src, alt, size }: LogoImageProps) {
+  const { dicionario } = useLocale()
   const [hasError, setHasError] = useState(!src)
   const shapeClasses = `${sizeClasses[size]} rounded-full border border-line-soft shrink-0`
 
@@ -21,7 +23,7 @@ export default function LogoImage({ src, alt, size }: LogoImageProps) {
     return (
       <span
         role="img"
-        aria-label={`Placeholder de ${alt}`}
+        aria-label={`${dicionario.projetos.placeholderLogo} ${alt}`}
         className={`${shapeClasses} inline-flex items-center justify-center bg-ink-raise text-paper-faint`}
       >
         <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">

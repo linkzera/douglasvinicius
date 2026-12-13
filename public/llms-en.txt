@@ -1,0 +1,54 @@
+# Douglas Vinicius — Backend Software Engineer · Architecture, Cloud & AI
+
+> Portfolio of Douglas Vinicius: backend software engineer with 7+ years of experience in Node.js, TypeScript, NestJS, software architecture (DDD, Clean Architecture, Hexagonal, Event-Driven, Microservices, TDD), AWS/DevOps, and generative AI, backed by a solid Full Stack and Blockchain foundation. Works remotely from Brazil in Portuguese and English.
+
+Website: https://douglasvinicius.com/
+Versions: [Português (pt-BR)](https://douglasvinicius.com/llms.txt) | [English](https://douglasvinicius.com/llms-en.txt) | [Español](https://douglasvinicius.com/llms-es.txt)
+
+## Contact
+
+- Email: douglasviniciusenator@gmail.com
+- LinkedIn: https://www.linkedin.com/in/douglasvinicius1/
+- GitHub: https://github.com/linkzera
+
+## About
+
+Software engineer focused on backend systems, software architecture, Cloud/DevOps, and generative AI, backed by hands-on experience in full stack, blockchain, and tech leadership. I deliver measurable production impact — over 40% faster API performance and more than 50% reduction in AWS infrastructure costs. I apply DDD, Clean Architecture, Hexagonal, Event-Driven, TDD, and microservices to complex integrations across CRMs, autonomous AI agents, and payment gateways.
+
+## Experience
+
+- **Maestro ABM** — Backend Developer (Jun/2023 – Present, Remote): architected and evolved a multi-tenant NestJS & TypeScript API powering a B2B Account-Based Marketing SaaS platform; delivered +40% API performance gains and cut infrastructure costs by 53% through architecture, AWS, and DevOps pipeline optimizations; built generative AI workflows (OpenAI) and autonomous agents for sales automation, smart recommendations, and analytics; engineered mission-critical integrations across AWS (EC2, S3, SQS, SES, CodeBuild, CodePipeline), Stripe, and 12+ CRMs and ERPs. Stack: NestJS, TypeScript, AWS. Integrations: Stripe, Firebase, Metamask, PostgreSQL, AWS S3, EC2, CodePipeline, CodeBuild, SES, SQS, OpenAI. CRMs: HubSpot, Ploomes, Dynamics 365, Pipedrive, Freshsales, PipeRun, ActiveCampaign, LinkedIn, Omie, Bitrix24, Tldv, Mautic.
+- **Farmie** — Full Stack Blockchain (Jan/2023 – Jun/2023, Remote): built an end-to-end web and mobile agribusiness platform using Next.js on the frontend and a Fastify + PostgreSQL backend; integrated Stripe payment flows, Firebase authentication, and automated test suites with Vitest; developed and tested Solidity/Hardhat smart contracts with Web3 wallet integrations across Polygon and Solana. Stack: Next.js, Fastify, PostgreSQL, TailwindCSS, Solidity, Hardhat, Stripe, Firebase, Web3, Vitest, Styled Components.
+- **Interchains** — Full Stack Blockchain (Nov/2021 – Jan/2023, Remote): built and maintained web applications in React, Next.js, and Angular using React Query, TailwindCSS, Chakra UI, and Prisma; developed Node.js REST APIs (Express and Fastify) backed by JWT authentication, Firebase, PostgreSQL, and MySQL; integrated crypto wallets (Metamask, Phantom) and Solidity smart contracts for DeFi and tokenization platforms. Stack: React, Next.js, Angular, Express, Fastify, Prisma, PostgreSQL, MySQL, Firebase, Solidity, Metamask, DeFi, Chakra UI, React Query, Phantom.
+- **Confidential Project** — Full Stack · Game Dev (Jun/2019 – Jun/2021, Remote): led a 4-person engineering team building a custom game engine and companion systems while interfacing directly with clients; operated a production game server supporting 500+ active users with a focus on reliability and low latency; built a React web app, React Native mobile app, and Node.js + MySQL REST API powering the ecosystem; automated server operations, moderation, and player workflows using custom Discord bots. Stack: React, React Native, Node.js, MySQL, Lua.
+
+## Projects
+
+- [Maestro ABM](https://maestroabm.com/) — B2B Account-Based Marketing SaaS platform with AI-powered sales automation. Architected multi-tenant NestJS APIs, AWS workflows, and 12+ CRM integrations, achieving +40% performance and -53% cloud costs. Tags: NestJS, TypeScript, AWS, Generative AI.
+- [Salinha P2P](https://github.com/linkzera/salinha-p2p-releases) — Cross-platform desktop application (Windows, Linux, and macOS) featuring peer-to-peer communication and an automated public release pipeline with auto-updates. Tags: Desktop, P2P, Cross-Platform, Auto-Update.
+- [caarlos0/timer · Open Source](https://github.com/caarlos0/timer/pull/154) — Merged open-source contribution to Carlos Becker’s Go CLI timer utility, adding estimated end-time display to the live terminal countdown. Tags: Open Source, Golang, CLI, GitHub.
+- [Farmie](https://www.farmie.io/) — End-to-end full stack and Web3 agribusiness platform built with Next.js, Fastify, PostgreSQL, Stripe payments, and Solidity smart contracts on Polygon and Solana. Tags: Next.js, Fastify, Solidity, Stripe.
+- [TokenizeMe](https://www.tokenizeme.co/) — Real-world asset (RWA) tokenization platform. Built Web3 interfaces, Metamask wallet flows, and EVM smart contract integrations. Tags: React.js, Ethereum, Metamask, DeFi.
+- [Origem RS](https://www.vinhosdobrasil.com/) — Rio Grande do Sul wine platform combining blockchain traceability, e-commerce, and a digital authenticity experience for consumers. Tags: Full Stack, Blockchain, E-commerce.
+
+## Technical Skills
+
+- Backend & Architecture: Node.js, NestJS, Fastify, Express.js, Spring Boot, DDD, Clean Architecture, Event-Driven, Microservices, TDD
+- Languages: TypeScript, JavaScript, Golang, Python, Rust, Java, Solidity, Lua
+- DevOps & Cloud: AWS EC2, AWS S3, AWS SQS & SES, CodePipeline, Docker, Kubernetes, GitHub Actions, Linux
+- Data & AI: PostgreSQL, MySQL, MongoDB, Redis, Prisma ORM, OpenAI API, AI Agents, Firebase, Stripe
+- Frontend & Mobile: React.js, Next.js, React Native, Angular, Vue.js, Tailwind CSS, React Query
+- Blockchain & Web3: Ethereum, Polygon, Solana, CELO, Hardhat, Ethers.js, Web3.js, Metamask
+
+## Education
+
+- Universidade Estácio de Sá — Associate Degree in Systems Analysis and Development (Nov/2021 – Apr/2024, completed).
+- Alura — Web & Software Development Program (Oct/2021 – Oct/2022, completed).
+- Workshop Digibee Hybrid Integration Platform — Digibee (certificate).
+
+## Quick Facts
+
+- Location: Remote · Brazil
+- Languages: Portuguese (native) · English (professional)
+- Years of experience: 7+
+- Highlights: +40% API performance, -53% AWS infrastructure costs, multi-tenant APIs, autonomous AI agents, Go open-source contribution (`caarlos0/timer`)

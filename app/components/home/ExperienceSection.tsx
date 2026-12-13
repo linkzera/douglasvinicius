@@ -42,7 +42,7 @@ export default function ExperienceSection() {
                   <div>
                     <div className="flex items-baseline gap-3 flex-wrap">
                       <h3 className="font-serif text-xl sm:text-2xl tracking-tight text-paper">
-                        {experience.company}
+                        {dicionario.experiencia.empresas[experience.id] ?? experience.company}
                       </h3>
                       {experience.status && (
                         <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent">
@@ -55,7 +55,9 @@ export default function ExperienceSection() {
                     </p>
                   </div>
                   <div className="font-mono text-xs text-paper-faint sm:text-right sm:shrink-0">
-                    <span className="whitespace-nowrap">{experience.periodLabel}</span>
+                    <span className="whitespace-nowrap">
+                      {dicionario.experiencia.periodos[experience.id] ?? experience.periodLabel}
+                    </span>
                     <span className="consolidated-duration"></span>
                     <span className="block mt-0.5">{dicionario.experiencia.localizacao}</span>
                   </div>

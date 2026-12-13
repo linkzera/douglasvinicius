@@ -1,8 +1,9 @@
-# Douglas Vinicius — Desenvolvedor Backend, Full Stack & Blockchain
+# Douglas Vinicius — Engenheiro de Software Backend · Arquitetura, Cloud & IA
 
-> Portfólio de Douglas Vinicius: desenvolvedor backend e full stack com 6+ anos de experiência em Node.js, TypeScript, NestJS, React, AWS, arquitetura de software (DDD, Clean Architecture, microserviços), blockchain e integrações complexas. Atua remoto desde o Brasil, em português e inglês.
+> Portfólio de Douglas Vinicius: engenheiro de software backend com 7+ anos de experiência em Node.js, TypeScript, NestJS, arquitetura de software (DDD, Clean Architecture, Hexagonal, Event-Driven, Microservices, TDD), AWS/DevOps e IA generativa, com base sólida em Full Stack e Blockchain. Atua remoto desde o Brasil, em português e inglês.
 
 Site: https://douglasvinicius.com/
+Versões: [Português (pt-BR)](https://douglasvinicius.com/llms.txt) | [English](https://douglasvinicius.com/llms-en.txt) | [Español](https://douglasvinicius.com/llms-es.txt)
 
 ## Contato
 
@@ -12,39 +13,42 @@ Site: https://douglasvinicius.com/
 
 ## Sobre
 
-Desenvolvedor de software com sólida experiência em backend, full stack, blockchain e liderança de equipes. Histórico consistente de entregas de alto impacto — ganhos de performance superiores a 40% e redução de custos em mais de 50%. Expertise em arquitetura de software (DDD, TDD, Clean Architecture, Hexagonal, Event-Driven, microserviços). Ampla vivência com integrações complexas — CRMs, IA generativa e gateways de pagamento.
+Engenheiro de software focado em backend, arquitetura de sistemas, Cloud/DevOps e IA generativa, com histórico sólido em full stack, blockchain e liderança técnica. Entrego resultados mensuráveis em produção — mais de 40% de ganho de performance em APIs e redução superior a 50% em custos de infraestrutura na AWS. Aplico DDD, Clean Architecture, Hexagonal, Event-Driven, TDD e microsserviços em integrações críticas com CRMs, agentes autônomos de IA e gateways de pagamento.
 
 ## Experiência
 
-- **Maestro ABM** — Desenvolvedor Backend (Jun/2023 até o momento, Remoto): API multi-tenant escalável; performance +40% e redução de custos de infraestrutura em -53% via DevOps; IA generativa e agentes autônomos para automação. Stack: NestJS, TypeScript, AWS. Integrações: Stripe, Firebase, Metamask, PostgreSQL, AWS S3, CodeBuild, SES, SQS, OpenAI. CRMs: HubSpot, Ploomes, Dynamics 365, Pipedrive, Freshsales, PipeRun, ActiveCampaign, LinkedIn, Omie, Bitrix24, Tldv, Mautic.
-- **Farmie** — Full Stack Blockchain (Jan/2023 – Jun/2023, Remoto): dashboard web/mobile para agronegócio; gateway de pagamento e autenticação integrados; smart contracts em Solidity/Hardhat (Polygon, Solana) com Vitest. Stack: Next.js, Fastify, TailwindCSS, Solidity, Hardhat, Stripe, Firebase, Web3, Styled Components.
-- **Interchains** — Full Stack Blockchain (Nov/2021 – Jan/2023, Remoto): desenvolvimento frontend multi-framework; APIs REST com autenticação JWT e múltiplos bancos; integração de carteiras e smart contracts para plataformas DeFi. Stack: React, Next.js, Angular, Fastify, PostgreSQL, MySQL, Firebase, Metamask, Chakra UI, React Query, Phantom.
-- **Projeto Confidencial** — Full Stack · Game Dev (Jun/2019 – Jun/2021, Remoto): servidor de jogos com 500+ usuários ativos; engine de jogo customizada liderando equipe de 4 pessoas; web app e aplicativo mobile com API REST; automações via bots no Discord. Stack: React, React Native, Node.js, MySQL, Lua.
+- **Maestro ABM** — Desenvolvedor Backend (Jun/2023 – Atual, Remoto): arquitetura e evolução de API multi-tenant em NestJS e TypeScript sustentando plataforma SaaS B2B de Account-Based Marketing; ganho de +40% na performance da API e redução de 53% nos custos de infraestrutura por meio de otimizações de arquitetura, AWS e pipelines DevOps; desenvolvimento de fluxos com IA generativa (OpenAI) e agentes autônomos para automação comercial, recomendações inteligentes e analytics; orquestração de integrações críticas com serviços AWS (EC2, S3, SQS, SES, CodeBuild, CodePipeline), Stripe e mais de 12 CRMs e ERPs. Stack: NestJS, TypeScript, AWS. Integrações: Stripe, Firebase, Metamask, PostgreSQL, AWS S3, EC2, CodePipeline, CodeBuild, SES, SQS, OpenAI. CRMs: HubSpot, Ploomes, Dynamics 365, Pipedrive, Freshsales, PipeRun, ActiveCampaign, LinkedIn, Omie, Bitrix24, Tldv, Mautic.
+- **Farmie** — Full Stack Blockchain (Jan/2023 – Jun/2023, Remoto): desenvolvimento ponta a ponta de plataforma web e mobile para o agronegócio com Next.js no frontend e API em Fastify com PostgreSQL; integração de pagamentos com Stripe, autenticação via Firebase e cobertura de testes automatizados com Vitest; construção e testes de smart contracts em Solidity/Hardhat com integração Web3 nas redes Polygon e Solana. Stack: Next.js, Fastify, PostgreSQL, TailwindCSS, Solidity, Hardhat, Stripe, Firebase, Web3, Vitest, Styled Components.
+- **Interchains** — Full Stack Blockchain (Nov/2021 – Jan/2023, Remoto): criação e manutenção de aplicações web em React, Next.js e Angular com React Query, TailwindCSS, Chakra UI e Prisma; desenvolvimento de APIs REST em Node.js (Express e Fastify) com autenticação JWT, Firebase, PostgreSQL e MySQL; integração de carteiras cripto (Metamask, Phantom) e contratos inteligentes em Solidity para plataformas DeFi e tokenização. Stack: React, Next.js, Angular, Express, Fastify, Prisma, PostgreSQL, MySQL, Firebase, Solidity, Metamask, DeFi, Chakra UI, React Query, Phantom.
+- **Projeto Confidencial** — Full Stack · Game Dev (Jun/2019 – Jun/2021, Remoto): liderança técnica de equipe de 4 desenvolvedores na criação de engine customizada e sistemas auxiliares, com atuação direta com clientes; operação de servidor de jogos em produção atendendo mais de 500 usuários ativos com foco em estabilidade e performance; desenvolvimento de aplicação web (React), app mobile (React Native) e backend REST em Node.js com MySQL; criação de bots no Discord para automação de moderação, suporte e rotinas operacionais do servidor. Stack: React, React Native, Node.js, MySQL, Lua.
 
 ## Projetos
 
-- [Maestro ABM](https://maestroabm.com/) — Plataforma ABM B2B com automação de vendas por IA. API multi-tenant em NestJS, integrações AWS e CRMs. Tags: NestJS, TypeScript, AWS, IA Generativa.
-- [Farmie](https://www.farmie.io/) — Plataforma Web3 para agronegócio. Dashboard full stack, smart contracts em Solidity e integração Stripe. Tags: Next.js, Solidity, Web3, Stripe.
-- [TokenizeMe](https://www.tokenizeme.co/) — Tokenização de ativos reais. Interfaces Web3, integração com Metamask e smart contracts EVM. Tags: React.js, Ethereum, Metamask, DeFi.
-- [Origem RS](https://www.vinhosdobrasil.com/) — Plataforma de vinhos gaúchos com rastreabilidade blockchain, e-commerce e experiência para o consumidor. Tags: Full Stack, Blockchain, E-commerce.
+- [Maestro ABM](https://maestroabm.com/) — Plataforma SaaS B2B de Account-Based Marketing com automação comercial por IA. Arquitetei APIs multi-tenant em NestJS, integrações com AWS e 12+ CRMs, alcançando +40% de performance e -53% em custos de nuvem. Tags: NestJS, TypeScript, AWS, IA Generativa.
+- [Salinha P2P](https://github.com/linkzera/salinha-p2p-releases) — Aplicativo desktop multiplataforma (Windows, Linux e macOS) com comunicação peer-to-peer e pipeline de releases públicos com auto-atualização integrada. Tags: Desktop, P2P, Multiplataforma, Auto-Update.
+- [caarlos0/timer · Open Source](https://github.com/caarlos0/timer/pull/154) — Contribuição open source mergeada no utilitário CLI em Go de Carlos Becker, adicionando a exibição do horário estimado de término durante a contagem regressiva no terminal. Tags: Open Source, Golang, CLI, GitHub.
+- [Farmie](https://www.farmie.io/) — Plataforma full stack e Web3 para o agronegócio construída ponta a ponta com Next.js, Fastify, PostgreSQL, pagamentos via Stripe e smart contracts em Solidity nas redes Polygon e Solana. Tags: Next.js, Fastify, Solidity, Stripe.
+- [TokenizeMe](https://www.tokenizeme.co/) — Plataforma de tokenização de ativos reais (RWA). Desenvolvimento de interfaces Web3, integração com carteiras Metamask e interação com smart contracts em redes EVM. Tags: React.js, Ethereum, Metamask, DeFi.
+- [Origem RS](https://www.vinhosdobrasil.com/) — Plataforma de vinhos gaúchos combinando rastreabilidade em blockchain, e-commerce e jornada digital de autenticidade para o consumidor final. Tags: Full Stack, Blockchain, E-commerce.
 
 ## Habilidades
 
-- Linguagens: TypeScript, JavaScript, Python, Golang, Rust, Java, Solidity
-- Frameworks: NestJS, Fastify, React.js, Next.js, Angular, Tailwind
-- Blockchain: Ethereum, Polygon, Solana, CELO, Hardhat, Ethers.js
-- DevOps & Cloud: AWS EC2, AWS S3, CodePipeline, Docker, GitHub Actions
-- Banco de Dados: PostgreSQL, MySQL, MongoDB, Prisma ORM
-- Outros: Firebase, Stripe, OpenAI API, Postman
+- Backend & Arquitetura: Node.js, NestJS, Fastify, Express.js, Spring Boot, DDD, Clean Architecture, Event-Driven, Microservices, TDD
+- Linguagens: TypeScript, JavaScript, Golang, Python, Rust, Java, Solidity, Lua
+- DevOps & Cloud: AWS EC2, AWS S3, AWS SQS & SES, CodePipeline, Docker, Kubernetes, GitHub Actions, Linux
+- Dados & IA: PostgreSQL, MySQL, MongoDB, Redis, Prisma ORM, OpenAI API, AI Agents, Firebase, Stripe
+- Frontend & Mobile: React.js, Next.js, React Native, Angular, Vue.js, Tailwind CSS, React Query
+- Blockchain & Web3: Ethereum, Polygon, Solana, CELO, Hardhat, Ethers.js, Web3.js, Metamask
 
 ## Educação
 
 - Universidade Estácio de Sá — Tecnólogo em Análise e Desenvolvimento de Sistemas (Nov/2021 – Abr/2024, concluído).
+- Alura — Formação em Desenvolvimento Web & Software (Out/2021 – Out/2022, concluído).
 - Workshop Digibee Hybrid Integration Platform — Digibee (certificado).
 
 ## Fatos rápidos
 
 - Base: Remoto · Brasil
 - Idiomas: Português (nativo) · Inglês (profissional)
-- Anos de experiência: 6+
-- Destaques: performance +40%, redução de custos -53%, API multi-tenant, smart contracts Solidity
+- Anos de experiência: 7+
+- Destaques: performance +40%, redução de custos -53% na AWS, APIs multi-tenant, agentes autônomos de IA, contribuição open source em Go (`caarlos0/timer`)

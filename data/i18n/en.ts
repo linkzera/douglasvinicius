@@ -5,6 +5,9 @@ import type { Dictionary } from './types'
  * not as a machine-literal translation of the pt-BR copy.
  */
 export const dicionarioEn: Dictionary = {
+  seo: {
+    titulo: 'Douglas Vinicius | Backend Software Engineer, Architecture, Cloud, AI & Full Stack',
+  },
   idioma: {
     grupo: 'Language',
     trocarPara: {
@@ -59,11 +62,23 @@ export const dicionarioEn: Dictionary = {
   },
   experiencia: {
     titulo: 'Experience',
+    empresas: {
+      maestro: 'Maestro ABM',
+      farmie: 'Farmie',
+      interchains: 'Interchains',
+      'game-dev': 'Confidential Project',
+    },
     cargos: {
       maestro: 'Backend Developer',
       farmie: 'Full Stack Blockchain',
       interchains: 'Full Stack Blockchain',
       'game-dev': 'Full Stack · Game Dev',
+    },
+    periodos: {
+      maestro: 'Jun/2023 – Present',
+      farmie: 'Jan/2023 – Jun/2023',
+      interchains: 'Nov/2021 – Jan/2023',
+      'game-dev': 'Jun/2019 – Jun/2021',
     },
     statusAtual: 'Current',
     localizacao: 'Remote',
@@ -121,11 +136,18 @@ export const dicionarioEn: Dictionary = {
       origem:
         'Rio Grande do Sul wine platform combining blockchain traceability, e-commerce, and a digital authenticity experience for consumers.',
     },
+    tags: {
+      'IA Generativa': 'Generative AI',
+      Multiplataforma: 'Cross-Platform',
+    },
+    placeholderLogo: 'Placeholder for',
   },
   educacao: {
     titulo: 'Education',
     curso: 'Associate Degree in Systems Analysis and Development',
+    estacioPeriodo: 'Nov/2021 – Apr/2024',
     aluraCurso: 'Web & Software Development Program',
+    aluraPeriodo: 'Oct/2021 – Oct/2022',
     concluido: 'Completed',
     certificado: 'Certificate',
   },

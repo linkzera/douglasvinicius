@@ -37,6 +37,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     locale: 'pt_BR',
+    alternateLocale: ['en_US', 'es_ES'],
     type: 'website',
     title: 'Douglas Vinicius | Engenheiro de Software Backend, Arquitetura, Cloud, IA e Full Stack',
     description:
@@ -144,12 +145,33 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
-      lang="pt-br"
+      lang="pt-BR"
       className={`scroll-smooth ${inter.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <link rel="me" href="https://www.linkedin.com/in/douglasvinicius1/" />
         <link rel="me" href="https://github.com/linkzera" />
+        <link
+          rel="alternate"
+          type="text/plain"
+          hrefLang="pt-BR"
+          href="https://douglasvinicius.com/llms.txt"
+          title="LLMs.txt (Português)"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          hrefLang="en"
+          href="https://douglasvinicius.com/llms-en.txt"
+          title="LLMs.txt (English)"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          hrefLang="es"
+          href="https://douglasvinicius.com/llms-es.txt"
+          title="LLMs.txt (Español)"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

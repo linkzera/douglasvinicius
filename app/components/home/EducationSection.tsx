@@ -22,7 +22,7 @@ export default function EducationSection() {
               </p>
             </div>
             <p className="font-mono text-xs text-paper-faint sm:text-right sm:shrink-0">
-              Nov/2021 – Abr/2024 · {dicionario.educacao.concluido}
+              {dicionario.educacao.estacioPeriodo} · {dicionario.educacao.concluido}
             </p>
           </div>
 
@@ -34,7 +34,7 @@ export default function EducationSection() {
               </p>
             </div>
             <p className="font-mono text-xs text-paper-faint sm:text-right sm:shrink-0">
-              Out/2021 – Out/2022 · {dicionario.educacao.concluido}
+              {dicionario.educacao.aluraPeriodo} · {dicionario.educacao.concluido}
             </p>
           </div>
 
