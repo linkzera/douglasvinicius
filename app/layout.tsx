@@ -27,9 +27,9 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Douglas Vinicius | Desenvolvedor Backend, Full Stack, Node.js, NestJS e Blockchain',
+  title: 'Douglas Vinicius | Engenheiro de Software Backend, Arquitetura, Cloud, IA e Full Stack',
   description:
-    'Douglas Vinicius é desenvolvedor backend, full stack e blockchain com experiência em Node.js, TypeScript, NestJS, React, AWS, arquitetura de software e integrações complexas.',
+    'Engenheiro de software backend especializado em Node.js, TypeScript, NestJS, arquitetura de software, AWS, DevOps e IA generativa, com trajetória em Full Stack e Blockchain.',
   robots: 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1',
   authors: [{ name: 'Douglas Vinicius' }],
   alternates: {
@@ -38,9 +38,9 @@ export const metadata: Metadata = {
   openGraph: {
     locale: 'pt_BR',
     type: 'website',
-    title: 'Douglas Vinicius | Desenvolvedor Backend, Full Stack, Node.js, NestJS e Blockchain',
+    title: 'Douglas Vinicius | Engenheiro de Software Backend, Arquitetura, Cloud, IA e Full Stack',
     description:
-      'Portfólio de Douglas Vinicius com foco em backend, full stack, blockchain, Node.js, TypeScript, NestJS, AWS, arquitetura de software e integrações complexas.',
+      'Portfólio de Douglas Vinicius com foco em backend, arquitetura de software, Cloud/DevOps e IA generativa, com base em Node.js, TypeScript, NestJS, AWS, Full Stack e Blockchain.',
     url: 'https://douglasvinicius.com/',
     siteName: 'douglasvinicius',
     images: [
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: 'Douglas Vinicius | Desenvolvedor Backend, Full Stack, Node.js, NestJS e Blockchain',
+    title: 'Douglas Vinicius | Engenheiro de Software Backend, Arquitetura, Cloud, IA e Full Stack',
     description:
-      'Portfólio de Douglas Vinicius com foco em backend, full stack, blockchain, arquitetura de software e integrações complexas.',
+      'Portfólio de Douglas Vinicius com foco em backend, arquitetura de software, AWS, DevOps e IA generativa, com trajetória em Full Stack e Blockchain.',
     images: ['https://douglasvinicius.com/icon-512.png'],
   },
   icons: {
@@ -81,10 +81,10 @@ const jsonLd = {
       '@type': 'ProfilePage',
       '@id': 'https://douglasvinicius.com/#profile',
       url: 'https://douglasvinicius.com/',
-      name: 'Douglas Vinicius — Desenvolvedor Backend, Full Stack e Blockchain',
+      name: 'Douglas Vinicius — Engenheiro de Software Backend, Arquitetura, Cloud & IA',
       inLanguage: 'pt-BR',
       description:
-        'Portfólio de Douglas Vinicius com foco em desenvolvimento backend, full stack, blockchain, arquitetura de software e integrações complexas.',
+        'Portfólio de Douglas Vinicius com foco em desenvolvimento backend, arquitetura de software, Cloud/DevOps e IA generativa, com trajetória em Full Stack e Blockchain.',
       mainEntity: { '@id': 'https://douglasvinicius.com/#person' },
     },
     {
@@ -94,9 +94,9 @@ const jsonLd = {
       alternateName: 'douglasvinicius',
       url: 'https://douglasvinicius.com/',
       image: 'https://douglasvinicius.com/icon-512.png',
-      jobTitle: 'Desenvolvedor Backend, Full Stack e Blockchain',
+      jobTitle: 'Engenheiro de Software Backend · Arquitetura, Cloud & IA',
       description:
-        'Desenvolvedor de software especializado em Node.js, TypeScript, NestJS, React, AWS, arquitetura de software e integrações complexas.',
+        'Engenheiro de software backend especializado em Node.js, TypeScript, NestJS, arquitetura de software, AWS, DevOps e IA generativa, com trajetória em Full Stack e Blockchain.',
       email: 'mailto:douglasviniciusenator@gmail.com',
       sameAs: [
         'https://www.linkedin.com/in/douglasvinicius1/',
@@ -117,14 +117,24 @@ const jsonLd = {
         'Node.js',
         'TypeScript',
         'NestJS',
+        'Arquitetura de Software',
+        'DDD',
+        'Clean Architecture',
+        'Microservices',
+        'AWS',
+        'DevOps',
+        'Docker',
+        'Kubernetes',
+        'IA Generativa',
+        'Agentes de IA',
+        'Golang',
+        'PostgreSQL',
+        'Redis',
+        'MongoDB',
         'React',
         'Next.js',
-        'AWS',
-        'PostgreSQL',
-        'MongoDB',
         'Blockchain',
         'Solidity',
-        'Arquitetura de Software',
         'Integrações complexas',
       ],
     },

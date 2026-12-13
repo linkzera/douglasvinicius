@@ -28,9 +28,9 @@ export const dicionarioPtBr: Dictionary = {
     menu: 'Menu',
   },
   hero: {
-    profissao: 'Desenvolvedor Backend, Full Stack & Blockchain',
+    profissao: 'Engenheiro de Software Backend · Arquitetura, Cloud & IA',
     descricao:
-      'Construindo APIs, plataformas web e integrações complexas com Node.js, TypeScript, NestJS, React, AWS — com foco em performance, arquitetura limpa e escalabilidade.',
+      'Projeto APIs multi-tenant, arquiteturas escaláveis em AWS e automações com IA generativa — unindo Node.js, TypeScript e NestJS a uma trajetória em Full Stack e Blockchain.',
     ctaEmail: 'E-mail',
     ctaLinkedin: 'LinkedIn',
     ctaGithub: 'GitHub',
@@ -43,14 +43,14 @@ export const dicionarioPtBr: Dictionary = {
     paragrafo: [
       {
         texto:
-          'Desenvolvedor de software com sólida experiência em backend, full stack, blockchain e liderança de equipes. Histórico consistente de entregas de alto impacto — ganhos de performance superiores a ',
+          'Engenheiro de software focado em backend, arquitetura de sistemas, Cloud/DevOps e IA generativa, com histórico sólido em full stack, blockchain e liderança técnica. Entrego resultados mensuráveis em produção — mais de ',
       },
       { texto: '40%', destaque: true },
-      { texto: ' e redução de custos em mais de ' },
+      { texto: ' de ganho de performance em APIs e redução superior a ' },
       { texto: '50%', destaque: true },
       {
         texto:
-          '. Expertise em arquitetura de software (DDD, TDD, Clean Architecture, Hexagonal, Event-Driven, microserviços). Ampla vivência com integrações complexas — CRMs, IA generativa e gateways de pagamento.',
+          ' em custos de infraestrutura na AWS. Aplico DDD, Clean Architecture, Hexagonal, Event-Driven, TDD e microsserviços em integrações críticas com CRMs, agentes autônomos de IA e gateways de pagamento.',
       },
     ],
     fatos: {
@@ -71,25 +71,26 @@ export const dicionarioPtBr: Dictionary = {
     localizacao: 'Remoto',
     pontos: {
       maestro: [
-        'API multi-tenant escalável',
-        'Performance +40% e custos de infra -53% via DevOps',
-        'IA generativa e agentes autônomos para automação',
+        'Arquitetura e evolução de API multi-tenant em NestJS e TypeScript sustentando plataforma SaaS B2B de Account-Based Marketing.',
+        'Ganho de +40% na performance da API e redução de 53% nos custos de infraestrutura por meio de otimizações de arquitetura, AWS e pipelines DevOps.',
+        'Desenvolvimento de fluxos com IA generativa (OpenAI) e agentes autônomos para automação comercial, recomendações inteligentes e analytics.',
+        'Orquestração de integrações críticas com serviços AWS (EC2, S3, SQS, SES, CodeBuild, CodePipeline), Stripe e mais de 12 CRMs e ERPs.',
       ],
       farmie: [
-        'Dashboard web/mobile para agronegócio',
-        'Gateway de pagamento e autenticação integrados',
-        'Smart contracts em Solidity/Hardhat (Polygon, Solana) com Vitest',
+        'Desenvolvimento ponta a ponta de plataforma web e mobile para o agronegócio com Next.js no frontend e API em Fastify com PostgreSQL.',
+        'Integração de pagamentos com Stripe, autenticação via Firebase e cobertura de testes automatizados com Vitest.',
+        'Construção e testes de smart contracts em Solidity/Hardhat com integração Web3 nas redes Polygon e Solana.',
       ],
       interchains: [
-        'Desenvolvimento frontend multi-framework',
-        'APIs REST com autenticação JWT e múltiplos bancos',
-        'Integração de carteiras e smart contracts para plataformas DeFi',
+        'Criação e manutenção de aplicações web em React, Next.js e Angular com React Query, TailwindCSS, Chakra UI e Prisma.',
+        'Desenvolvimento de APIs REST em Node.js (Express e Fastify) com autenticação JWT, Firebase, PostgreSQL e MySQL.',
+        'Integração de carteiras cripto (Metamask, Phantom) e contratos inteligentes em Solidity para plataformas DeFi e tokenização.',
       ],
       'game-dev': [
-        'Servidor de jogos com 500+ usuários ativos',
-        'Engine de jogo customizada, liderando equipe de 4 pessoas',
-        'Web app e aplicativo mobile com API REST integrada',
-        'Automações via bots no Discord para o servidor do jogo',
+        'Liderança técnica de equipe de 4 desenvolvedores na criação de engine customizada e sistemas auxiliares, com atuação direta com clientes.',
+        'Operação de servidor de jogos em produção atendendo mais de 500 usuários ativos com foco em estabilidade e performance.',
+        'Desenvolvimento de aplicação web (React), app mobile (React Native) e backend REST em Node.js com MySQL.',
+        'Criação de bots no Discord para automação de moderação, suporte e rotinas operacionais do servidor.',
       ],
     },
     rotuloIntegracoes: 'Integrações',
@@ -98,30 +99,35 @@ export const dicionarioPtBr: Dictionary = {
   skills: {
     titulo: 'Habilidades Técnicas',
     grupos: {
+      'Backend & Arquitetura': 'Backend & Arquitetura',
       Linguagens: 'Linguagens',
-      Frameworks: 'Frameworks',
-      Blockchain: 'Blockchain',
       'DevOps & Cloud': 'DevOps & Cloud',
-      'Banco de Dados': 'Banco de Dados',
-      Outros: 'Outros',
+      'Dados & IA': 'Dados & IA',
+      'Frontend & Mobile': 'Frontend & Mobile',
+      'Blockchain & Web3': 'Blockchain & Web3',
     },
   },
   projetos: {
     titulo: 'Projetos',
     descricoes: {
       maestro:
-        'Plataforma ABM B2B com automação de vendas por IA. API multi-tenant em NestJS, integrações AWS e CRMs.',
+        'Plataforma SaaS B2B de Account-Based Marketing com automação comercial por IA. Arquitetei APIs multi-tenant em NestJS, integrações com AWS e 12+ CRMs, alcançando +40% de performance e -53% em custos de nuvem.',
+      'salinha-p2p':
+        'Aplicativo desktop multiplataforma (Windows, Linux e macOS) com comunicação peer-to-peer e pipeline de releases públicos com auto-atualização integrada.',
+      'caarlos0-timer':
+        'Contribuição open source mergeada no utilitário CLI em Go de Carlos Becker, adicionando a exibição do horário estimado de término durante a contagem regressiva no terminal.',
       farmie:
-        'Plataforma Web3 para agronegócio. Dashboard full stack, smart contracts em Solidity e integração Stripe.',
+        'Plataforma full stack e Web3 para o agronegócio construída ponta a ponta com Next.js, Fastify, PostgreSQL, pagamentos via Stripe e smart contracts em Solidity nas redes Polygon e Solana.',
       tokenizeme:
-        'Tokenização de ativos reais. Interfaces Web3, integração com Metamask e smart contracts EVM.',
+        'Plataforma de tokenização de ativos reais (RWA). Desenvolvimento de interfaces Web3, integração com carteiras Metamask e interação com smart contracts em redes EVM.',
       origem:
-        'Plataforma de vinhos gaúchos com rastreabilidade blockchain, e-commerce e experiência para o consumidor.',
+        'Plataforma de vinhos gaúchos combinando rastreabilidade em blockchain, e-commerce e jornada digital de autenticidade para o consumidor final.',
     },
   },
   educacao: {
     titulo: 'Educação',
     curso: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
+    aluraCurso: 'Formação em Desenvolvimento Web & Software',
     concluido: 'Concluído',
     certificado: 'Certificado',
   },

@@ -28,6 +28,18 @@ export default function EducationSection() {
 
           <div className="py-6 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 sm:gap-8">
             <div>
+              <h3 className="font-serif text-lg tracking-tight text-paper">Alura</h3>
+              <p className="text-paper-dim text-sm mt-1">
+                {dicionario.educacao.aluraCurso}
+              </p>
+            </div>
+            <p className="font-mono text-xs text-paper-faint sm:text-right sm:shrink-0">
+              Out/2021 – Out/2022 · {dicionario.educacao.concluido}
+            </p>
+          </div>
+
+          <div className="py-6 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1.5 sm:gap-8">
+            <div>
               <h3 className="font-serif text-lg tracking-tight text-paper">
                 Workshop Digibee Hybrid Integration Platform
               </h3>

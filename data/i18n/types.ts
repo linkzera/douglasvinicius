@@ -1,19 +1,17 @@
-import type { contactLinks } from '../home/contacts'
-import type { experiences } from '../home/experiences'
-import type { navItems } from '../home/navigation'
-import type { projects } from '../home/projects'
-import type { skillGroups } from '../home/skills'
-
 /** Idiomas suportados pelo site. */
 export type Locale = 'pt-BR' | 'en' | 'es'
 
-// Ids derivados dos datasets: se um item novo entrar em data/home, o
-// compilador obriga a acrescentar a tradução em todos os dicionários.
-export type NavItemId = (typeof navItems)[number]['id']
-export type ExperienceId = (typeof experiences)[number]['id']
-export type ProjectId = (typeof projects)[number]['id']
-export type ContactId = (typeof contactLinks)[number]['id']
-export type SkillGroupTitle = (typeof skillGroups)[number]['title']
+// Chaves derivadas dos módulos de dados. Hoje os datasets declaram tipos
+// anotados (ex.: `title: string`), então estas derivas resolvem para string
+// e a cobertura completa é garantida pelos fallbacks dos componentes (texto
+// do dataset quando falta tradução), não pelo compilador. Se um dia os
+// datasets usarem `as const`/`satisfies`, estas mesmas derivas passam a exigir
+// a tradução de cada item em todos os dicionários automaticamente.
+export type NavItemId = (typeof import('../home/navigation'))['navItems'][number]['id']
+export type ExperienceId = (typeof import('../home/experiences'))['experiences'][number]['id']
+export type ProjectId = (typeof import('../home/projects'))['projects'][number]['id']
+export type ContactId = (typeof import('../home/contacts'))['contactLinks'][number]['id']
+export type SkillGroupTitle = (typeof import('../home/skills'))['skillGroups'][number]['title']
 
 /** Trecho do parágrafo "Sobre"; trechos com destaque ganham peso visual. */
 export type SegmentoParagrafo = {
@@ -72,6 +70,7 @@ export type Dictionary = {
   educacao: {
     titulo: string
     curso: string
+    aluraCurso: string
     concluido: string
     certificado: string
   }

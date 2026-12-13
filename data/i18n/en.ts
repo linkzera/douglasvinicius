@@ -26,9 +26,9 @@ export const dicionarioEn: Dictionary = {
     menu: 'Menu',
   },
   hero: {
-    profissao: 'Backend, Full Stack & Blockchain Developer',
+    profissao: 'Backend Software Engineer · Architecture, Cloud & AI',
     descricao:
-      'Building APIs, web platforms and complex integrations with Node.js, TypeScript, NestJS, React, AWS — with a focus on performance, clean architecture and scalability.',
+      'Designing multi-tenant APIs, scalable AWS architectures, and generative AI workflows — pairing Node.js, TypeScript, and NestJS with a Full Stack and Blockchain background.',
     ctaEmail: 'Email',
     ctaLinkedin: 'LinkedIn',
     ctaGithub: 'GitHub',
@@ -41,14 +41,14 @@ export const dicionarioEn: Dictionary = {
     paragrafo: [
       {
         texto:
-          'Software developer with solid backend, full stack, blockchain and team leadership experience. Consistent track record of high-impact deliveries — performance gains above ',
+          'Software engineer focused on backend systems, software architecture, Cloud/DevOps, and generative AI, backed by hands-on experience in full stack, blockchain, and tech leadership. I deliver measurable production impact — over ',
       },
       { texto: '40%', destaque: true },
-      { texto: ' and cost reductions of over ' },
+      { texto: ' faster API performance and more than ' },
       { texto: '50%', destaque: true },
       {
         texto:
-          '. Expertise in software architecture (DDD, TDD, Clean Architecture, Hexagonal, Event-Driven, microservices). Hands-on experience with complex integrations — CRMs, generative AI and payment gateways.',
+          ' reduction in AWS infrastructure costs. I apply DDD, Clean Architecture, Hexagonal, Event-Driven, TDD, and microservices to complex integrations across CRMs, autonomous AI agents, and payment gateways.',
       },
     ],
     fatos: {
@@ -69,25 +69,26 @@ export const dicionarioEn: Dictionary = {
     localizacao: 'Remote',
     pontos: {
       maestro: [
-        'Scalable multi-tenant API',
-        '+40% performance and -53% infra costs via DevOps',
-        'Generative AI and autonomous agents for automation',
+        'Architected and evolved a multi-tenant NestJS & TypeScript API powering a B2B Account-Based Marketing SaaS platform.',
+        'Delivered +40% API performance gains and cut infrastructure costs by 53% through architecture, AWS, and DevOps pipeline optimizations.',
+        'Built generative AI workflows (OpenAI) and autonomous agents for sales automation, smart recommendations, and analytics.',
+        'Engineered mission-critical integrations across AWS (EC2, S3, SQS, SES, CodeBuild, CodePipeline), Stripe, and 12+ CRMs and ERPs.',
       ],
       farmie: [
-        'Web/mobile dashboard for agribusiness',
-        'Payment gateway and authentication integrated',
-        'Smart contracts in Solidity/Hardhat (Polygon, Solana) with Vitest',
+        'Built an end-to-end web and mobile agribusiness platform using Next.js on the frontend and a Fastify + PostgreSQL backend.',
+        'Integrated Stripe payment flows, Firebase authentication, and automated test suites with Vitest.',
+        'Developed and tested Solidity/Hardhat smart contracts with Web3 wallet integrations across Polygon and Solana.',
       ],
       interchains: [
-        'Multi-framework frontend development',
-        'REST APIs with JWT authentication and multiple databases',
-        'Wallet and smart contract integrations for DeFi platforms',
+        'Built and maintained web applications in React, Next.js, and Angular using React Query, TailwindCSS, Chakra UI, and Prisma.',
+        'Developed Node.js REST APIs (Express and Fastify) backed by JWT authentication, Firebase, PostgreSQL, and MySQL.',
+        'Integrated crypto wallets (Metamask, Phantom) and Solidity smart contracts for DeFi and tokenization platforms.',
       ],
       'game-dev': [
-        'Game server with 500+ active users',
-        'Custom game engine, leading a team of 4',
-        'Web app and mobile application with integrated REST API',
-        'Automation via Discord bots for the game server',
+        'Led a 4-person engineering team building a custom game engine and companion systems while interfacing directly with clients.',
+        'Operated a production game server supporting 500+ active users with a focus on reliability and low latency.',
+        'Built a React web app, React Native mobile app, and Node.js + MySQL REST API powering the ecosystem.',
+        'Automated server operations, moderation, and player workflows using custom Discord bots.',
       ],
     },
     rotuloIntegracoes: 'Integrations',
@@ -96,30 +97,35 @@ export const dicionarioEn: Dictionary = {
   skills: {
     titulo: 'Technical Skills',
     grupos: {
+      'Backend & Arquitetura': 'Backend & Architecture',
       Linguagens: 'Languages',
-      Frameworks: 'Frameworks',
-      Blockchain: 'Blockchain',
       'DevOps & Cloud': 'DevOps & Cloud',
-      'Banco de Dados': 'Databases',
-      Outros: 'Others',
+      'Dados & IA': 'Data & AI',
+      'Frontend & Mobile': 'Frontend & Mobile',
+      'Blockchain & Web3': 'Blockchain & Web3',
     },
   },
   projetos: {
     titulo: 'Projects',
     descricoes: {
       maestro:
-        'B2B ABM platform with AI-driven sales automation. Multi-tenant NestJS API, AWS integrations and CRMs.',
+        'B2B Account-Based Marketing SaaS platform with AI-powered sales automation. Architected multi-tenant NestJS APIs, AWS workflows, and 12+ CRM integrations, achieving +40% performance and -53% cloud costs.',
+      'salinha-p2p':
+        'Cross-platform desktop application (Windows, Linux, and macOS) featuring peer-to-peer communication and an automated public release pipeline with auto-updates.',
+      'caarlos0-timer':
+        'Merged open-source contribution to Carlos Becker’s Go CLI timer utility, adding estimated end-time display to the live terminal countdown.',
       farmie:
-        'Web3 platform for agribusiness. Full stack dashboard, Solidity smart contracts and Stripe integration.',
+        'End-to-end full stack and Web3 agribusiness platform built with Next.js, Fastify, PostgreSQL, Stripe payments, and Solidity smart contracts on Polygon and Solana.',
       tokenizeme:
-        'Real-world asset tokenization. Web3 interfaces, Metamask integration and EVM smart contracts.',
+        'Real-world asset (RWA) tokenization platform. Built Web3 interfaces, Metamask wallet flows, and EVM smart contract integrations.',
       origem:
-        'Platform for wines from Rio Grande do Sul with blockchain traceability, e-commerce and consumer experience.',
+        'Rio Grande do Sul wine platform combining blockchain traceability, e-commerce, and a digital authenticity experience for consumers.',
     },
   },
   educacao: {
     titulo: 'Education',
     curso: 'Associate Degree in Systems Analysis and Development',
+    aluraCurso: 'Web & Software Development Program',
     concluido: 'Completed',
     certificado: 'Certificate',
   },
