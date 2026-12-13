@@ -34,8 +34,6 @@ export const experiences: Experience[] = [
   {
     id: 'maestro',
     company: 'Maestro ABM',
-    logo:
-      'https://media.licdn.com/dms/image/v2/C4D0BAQF8ZlAj2-R7BQ/company-logo_200_200/company-logo_200_200/0/1644257804703/maestroabm_logo?e=1775088000&v=beta&t=046rQ3nM0G9GLrqiUWKXbGAv1DClpLk3t7QsOgV_eis',
     logoAlt: 'Maestro ABM logo',
     role: 'Desenvolvedor Backend',
     periodLabel: 'Jun/2023 – Atual',
