@@ -18,7 +18,7 @@ jest.mock('@/app/components/SiteScripts', () => () => {
 })
 
 // Mock next/dynamic so dynamic(() => import('./SiteScripts')) returns the mocked component synchronously
-jest.mock('next/dynamic', () => (factory) => {
+jest.mock('next/dynamic', () => (factory: () => { default?: unknown }) => {
   try {
     const mod = jest.requireMock('@/app/components/SiteScripts')
     return mod && (mod.default || mod)
